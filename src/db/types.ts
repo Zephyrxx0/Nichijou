@@ -89,6 +89,8 @@ export interface CardRecord {
   generated_at: string;
   items_json: string;
   is_fallback: number;
+  trigger_event?: string;
+  created_at?: string;
 }
 
 export interface PlannerAggregate {
