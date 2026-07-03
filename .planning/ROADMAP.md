@@ -72,8 +72,12 @@ Plans:
   4. If live card generation fails, an error boundary displays a static fallback card instead of crashing the page
   5. Onboarding preferences are persisted to SQLite and visibly influence card content on the next card load
 
-**Plans**: TBD
+**Plans**: 3 plans
 **UI hint**: yes
+Plans:
+- [ ] 03-01-PLAN.md — API route for preferences persistence (ONB-03), CardErrorBoundary (CRD-05), shadcn sonner/input/checkbox + Toaster
+- [ ] 03-02-PLAN.md — Onboarding wizard UI: WizardProgress, WardPicker, HouseholdSignals, DomainInterests, OnboardingWizard container (ONB-01, ONB-02), PullToRefresh wrapper
+- [ ] 03-03-PLAN.md — CardPage integration: onboarding gate, card display with error boundary + pull-to-refresh, preferences gear (CRD-01 through CRD-04)
 
 ### Phase 4: Ask DailyCity
 
