@@ -4,7 +4,9 @@ import path from 'path';
 export default defineConfig({
   test: {
     globals: true,
-    include: ['src/**/*.test.ts']
+    include: ['src/**/*.test.{ts,tsx}'],
+    environment: 'node',
+    setupFiles: [],
   },
   resolve: {
     alias: {
