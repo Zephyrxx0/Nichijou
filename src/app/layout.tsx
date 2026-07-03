@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Nunito, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -32,7 +33,7 @@ export default function RootLayout({
       className={`${nunito.variable} ${zenKaku.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}<Toaster position="bottom-center" theme="system" richColors closeButton duration={4000} /></body>
     </html>
   );
 }

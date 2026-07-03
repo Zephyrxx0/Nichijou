@@ -87,6 +87,7 @@ export function createSchema(db: Database.Database): void {
       home_ward TEXT NOT NULL,
       commute_corridor TEXT,
       household_signals TEXT NOT NULL DEFAULT '[]',
+      domain_interests TEXT NOT NULL DEFAULT '[]',
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
@@ -127,4 +128,10 @@ export function createSchema(db: Database.Database): void {
 
     CREATE INDEX IF NOT EXISTS idx_planner_ward ON planner_aggregates (ward_id, domain);
   `);
+
+  try {
+    db.exec(`ALTER TABLE user_preferences ADD COLUMN domain_interests TEXT NOT NULL DEFAULT '[]';`);
+  } catch (e) {
+    // Ignore error if column already exists
+  }
 }

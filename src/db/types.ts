@@ -71,6 +71,7 @@ export interface UserPreferencesRow {
   home_ward: string;
   commute_corridor: string | null;
   household_signals: string;
+  domain_interests: string;
   created_at: string;
 }
 
