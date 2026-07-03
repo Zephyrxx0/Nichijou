@@ -43,4 +43,24 @@ describe("card-generator", () => {
     const result = await generateCardItems([], []);
     expect(result).toBe(STATIC_FALLBACK_CARD);
   });
+
+  test("returns STATIC_FALLBACK_CARD when generateText throws RATE_LIMITED error after retries", async () => {
+    vi.useFakeTimers();
+
+    // Clear accumulated call counts from previous tests and set up fresh mock
+    vi.mocked(generateText).mockClear();
+    vi.mocked(generateText).mockRejectedValue(new Error("RATE_LIMITED:60"));
+
+    const promise = generateCardItems([], []);
+
+    // Flush all fake timers to resolve retry delays
+    await vi.runAllTimersAsync();
+
+    const result = await promise;
+    expect(result).toBe(STATIC_FALLBACK_CARD);
+    // 3 attempts total (maxRetries = 3)
+    expect(vi.mocked(generateText)).toHaveBeenCalledTimes(3);
+
+    vi.useRealTimers();
+  });
 });
