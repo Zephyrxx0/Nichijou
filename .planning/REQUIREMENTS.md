@@ -17,14 +17,14 @@ Requirements for hackathon demo. Each maps to roadmap phases.
 
 ### Intelligence Engine
 
-- [ ] **ENG-01**: Domain Fusion module runs 5 parallel domain analyzers (transit, environment, healthcare, community, reports) and produces fused context
-- [ ] **ENG-02**: Anomaly Detector identifies deviations from baseline using statistical methods (z-score, moving average) with LLM verification of significance
-- [ ] **ENG-03**: Card Generator produces 3-5 decision-phrased items from fused data using structured LLM output (generateObject)
-- [ ] **ENG-04**: Card items are phrased as actionable decisions ("Take the 8:15 instead of 8:00"), not data summaries ("Bus #22 is 12 minutes late")
-- [ ] **ENG-05**: At least 2 card items reflect real anomaly/pattern detection, not static lookup
+- [x] **ENG-01**: Domain Fusion module runs 5 parallel domain analyzers (transit, environment, healthcare, community, reports) and produces fused context
+- [x] **ENG-02**: Anomaly Detector identifies deviations from baseline using statistical methods (z-score, moving average) with LLM verification of significance
+- [x] **ENG-03**: Card Generator produces 3-5 decision-phrased items from fused data using structured LLM output (generateObject)
+- [x] **ENG-04**: Card items are phrased as actionable decisions ("Take the 8:15 instead of 8:00"), not data summaries ("Bus #22 is 12 minutes late")
+- [x] **ENG-05**: At least 2 card items reflect real anomaly/pattern detection, not static lookup
 - [x] **ENG-06**: Structured output failures (NoObjectGeneratedError) are caught with retry logic and a pre-generated static fallback card
 - [x] **ENG-07**: Gemini rate limit handling with exponential backoff and pre-generation strategy
-- [ ] **ENG-08**: Re-Ranking Module accepts event injection and regenerates the card with reprioritized items
+- [x] **ENG-08**: Re-Ranking Module accepts event injection and regenerates the card with reprioritized items
 
 ### Onboarding
 
@@ -104,14 +104,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DATA-03 | Phase 1 | Complete |
 | DATA-04 | Phase 1 | Complete |
 | DATA-05 | Phase 1 | Pending |
-| ENG-01 | Phase 2 | Pending |
-| ENG-02 | Phase 2 | Pending |
-| ENG-03 | Phase 2 | Pending |
-| ENG-04 | Phase 2 | Pending |
-| ENG-05 | Phase 2 | Pending |
+| ENG-01 | Phase 2 | Complete |
+| ENG-02 | Phase 2 | Complete |
+| ENG-03 | Phase 2 | Complete |
+| ENG-04 | Phase 2 | Complete |
+| ENG-05 | Phase 2 | Complete |
 | ENG-06 | Phase 2 | Complete |
 | ENG-07 | Phase 2 | Complete |
-| ENG-08 | Phase 2 | Pending |
+| ENG-08 | Phase 2 | Complete |
 | ONB-01 | Phase 3 | Pending |
 | ONB-02 | Phase 3 | Pending |
 | ONB-03 | Phase 3 | Pending |
