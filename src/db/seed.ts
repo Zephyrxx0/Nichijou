@@ -126,9 +126,15 @@ export function runSeed(db: Database.Database): void {
       // 2. Environment
       for (let i = 0; i < 25; i++) {
         const time = randomTimeOnDay(dateStr);
-        const metric = pickRandom(envMetrics);
+        let metric = pickRandom(envMetrics);
         let val = 0;
-        const ward = randomInteger(1, 50);
+        let ward = randomInteger(1, 50);
+
+        // Guarantee AQI spike on day 5 (index 4)
+        if (day === 4 && i < 5) {
+          metric = "AQI";
+          ward = [3, 5, 7, 12, 20][i];
+        }
 
         if (metric === "AQI") {
           val = randomNormal(45, 8);
@@ -165,7 +171,7 @@ export function runSeed(db: Database.Database): void {
         else if (facility.includes("Hospital")) facType = "Hospital";
 
         if (facility === 'Cherry Pharmacy') {
-          wait += day * 3;
+          wait += day * 8;
         }
         wait = Math.max(0, wait);
 

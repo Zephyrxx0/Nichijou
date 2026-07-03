@@ -19,7 +19,8 @@ const ALLOWED_COLUMNS = new Set([
   'metric_type',
   'facility_name',
   'category',
-  'report_type'
+  'report_type',
+  'source_name'
 ]);
 
 export function detectAnomaliesZScore(
