@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Component, type ReactNode } from "react";
-import CardItem from "./CardItem";
+import { CardItem } from "./CardItem";
 import { STATIC_FALLBACK_CARD } from "@/lib/engine/fallback";
 import { todayDate } from "./HourlyData";
 

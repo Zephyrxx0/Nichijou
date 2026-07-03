@@ -8,19 +8,15 @@
  * - CardErrorBoundary catches render errors and renders fallback with 日常 at opacity 0.3
  * - Fallback uses STATIC_FALLBACK_CARD data
  * - Fallback background uses --surface (not --surface-raised) as subtle visual difference
- *
- * NOTE: The implementation (CardErrorBoundary.tsx) has a known import bug:
- * it uses `import CardItem from "./CardItem"` but CardItem is a named export.
- * This test works around it with module mocking.
  */
 
-import React, { Component } from "react";
+import React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
-// Mock CardItem as a default export (matches the broken import in CardErrorBoundary)
+// Mock CardItem as a named export (matches CardErrorBoundary's named import)
 vi.mock("@/components/daily/CardItem", () => ({
-  default: ({
+  CardItem: ({
     domain,
     icon,
     title,
