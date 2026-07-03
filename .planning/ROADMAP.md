@@ -31,10 +31,10 @@ DailyCity delivers a hackathon-ready demo that takes the user from a 60-second o
   3. An integration test confirms that seed anomalies are detectable using the same statistical queries (z-score, moving average) the Intelligence Engine will use
   4. The database operates under WAL journal mode with composite indexes — concurrent read/write operations complete without blocking or timeout
 
-**Plans**: 3 plans
+**Plans**: 1/3 plans executed
 Plans:
 
-- [ ] 01-01-PLAN.md — Dependencies, project configuration, database types, and full DDL schema (9 tables, 15 composite indexes)
+- [x] 01-01-PLAN.md — Dependencies, project configuration, database types, and full DDL schema (9 tables, 15 composite indexes)
 - [ ] 01-02-PLAN.md — Deterministic 7-day seed with 3 anomaly patterns, getDB() singleton with auto-init, 18 typed query functions across 5 domains + 2 anomaly detectors
 - [ ] 01-03-PLAN.md — Integration tests: anomaly detectability verification (DATA-05), query function correctness, WAL journal mode validation
 
@@ -108,7 +108,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data Foundation | 0/3 | Planning | - |
+| 1. Data Foundation | 1/3 | In Progress|  |
 | 2. Intelligence Engine | 0/- | Not started | - |
 | 3. Onboarding + Daily Card | 0/- | Not started | - |
 | 4. Ask DailyCity | 0/- | Not started | - |

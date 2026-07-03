@@ -9,10 +9,10 @@ Requirements for hackathon demo. Each maps to roadmap phases.
 
 ### Data Foundation
 
-- [ ] **DATA-01**: SQLite database schema with tables for observations (5 domains), user preferences, cards, anomalies, and planner aggregates
+- [x] **DATA-01**: SQLite database schema with tables for observations (5 domains), user preferences, cards, anomalies, and planner aggregates
 - [ ] **DATA-02**: Deterministic seed script inserts 7 days of simulated data across 5 domains (transit, environment, healthcare, community programs, citizen reports) with embedded anomaly patterns
 - [ ] **DATA-03**: Typed query functions per domain for the Intelligence Engine to consume
-- [ ] **DATA-04**: WAL journal mode and composite indexes configured for concurrent read/write performance
+- [x] **DATA-04**: WAL journal mode and composite indexes configured for concurrent read/write performance
 - [ ] **DATA-05**: Integration test verifies seed anomalies are detectable by the Engine's anomaly queries
 
 ### Intelligence Engine
@@ -99,10 +99,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01 | Phase 1 | Pending |
+| DATA-01 | Phase 1 | Complete |
 | DATA-02 | Phase 1 | Pending |
 | DATA-03 | Phase 1 | Pending |
-| DATA-04 | Phase 1 | Pending |
+| DATA-04 | Phase 1 | Complete |
 | DATA-05 | Phase 1 | Pending |
 | ENG-01 | Phase 2 | Pending |
 | ENG-02 | Phase 2 | Pending |
@@ -133,6 +133,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DMO-05 | Phase 5 | Pending |
 
 **Coverage:**
+
 - v1 requirements: 31 total
 - Mapped to phases: 31
 - Unmapped: 0
