@@ -24,3 +24,6 @@ next-env.d.ts
 *.md
 !.planning/
 .firecrawl/
+
+# database (local only, recreated on startup)
+dailycity.db
