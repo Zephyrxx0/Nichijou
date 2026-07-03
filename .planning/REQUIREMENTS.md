@@ -99,43 +99,43 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01 | — | Pending |
-| DATA-02 | — | Pending |
-| DATA-03 | — | Pending |
-| DATA-04 | — | Pending |
-| DATA-05 | — | Pending |
-| ENG-01 | — | Pending |
-| ENG-02 | — | Pending |
-| ENG-03 | — | Pending |
-| ENG-04 | — | Pending |
-| ENG-05 | — | Pending |
-| ENG-06 | — | Pending |
-| ENG-07 | — | Pending |
-| ENG-08 | — | Pending |
-| ONB-01 | — | Pending |
-| ONB-02 | — | Pending |
-| ONB-03 | — | Pending |
-| CRD-01 | — | Pending |
-| CRD-02 | — | Pending |
-| CRD-03 | — | Pending |
-| CRD-04 | — | Pending |
-| CRD-05 | — | Pending |
-| ASK-01 | — | Pending |
-| ASK-02 | — | Pending |
-| ASK-03 | — | Pending |
-| ASK-04 | — | Pending |
-| ASK-05 | — | Pending |
-| ASK-06 | — | Pending |
-| DMO-01 | — | Pending |
-| DMO-02 | — | Pending |
-| DMO-03 | — | Pending |
-| DMO-04 | — | Pending |
-| DMO-05 | — | Pending |
+| DATA-01 | Phase 1 | Pending |
+| DATA-02 | Phase 1 | Pending |
+| DATA-03 | Phase 1 | Pending |
+| DATA-04 | Phase 1 | Pending |
+| DATA-05 | Phase 1 | Pending |
+| ENG-01 | Phase 2 | Pending |
+| ENG-02 | Phase 2 | Pending |
+| ENG-03 | Phase 2 | Pending |
+| ENG-04 | Phase 2 | Pending |
+| ENG-05 | Phase 2 | Pending |
+| ENG-06 | Phase 2 | Pending |
+| ENG-07 | Phase 2 | Pending |
+| ENG-08 | Phase 2 | Pending |
+| ONB-01 | Phase 3 | Pending |
+| ONB-02 | Phase 3 | Pending |
+| ONB-03 | Phase 3 | Pending |
+| CRD-01 | Phase 3 | Pending |
+| CRD-02 | Phase 3 | Pending |
+| CRD-03 | Phase 3 | Pending |
+| CRD-04 | Phase 3 | Pending |
+| CRD-05 | Phase 3 | Pending |
+| ASK-01 | Phase 4 | Pending |
+| ASK-02 | Phase 4 | Pending |
+| ASK-03 | Phase 4 | Pending |
+| ASK-04 | Phase 4 | Pending |
+| ASK-05 | Phase 4 | Pending |
+| ASK-06 | Phase 4 | Pending |
+| DMO-01 | Phase 5 | Pending |
+| DMO-02 | Phase 5 | Pending |
+| DMO-03 | Phase 5 | Pending |
+| DMO-04 | Phase 5 | Pending |
+| DMO-05 | Phase 5 | Pending |
 
 **Coverage:**
 - v1 requirements: 31 total
-- Mapped to phases: 0
-- Unmapped: 31
+- Mapped to phases: 31
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-07-03*
