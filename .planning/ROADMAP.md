@@ -73,10 +73,14 @@ Plans:
   5. Onboarding preferences are persisted to SQLite and visibly influence card content on the next card load
 
 **Plans**: 3 plans
-**UI hint**: yes
-Plans:
+**UI hint**: yesPlans:
+**Wave 1**
+
 - [ ] 03-01-PLAN.md — API route for preferences persistence (ONB-03), CardErrorBoundary (CRD-05), shadcn sonner/input/checkbox + Toaster
 - [ ] 03-02-PLAN.md — Onboarding wizard UI: WizardProgress, WardPicker, HouseholdSignals, DomainInterests, OnboardingWizard container (ONB-01, ONB-02), PullToRefresh wrapper
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
 - [ ] 03-03-PLAN.md — CardPage integration: onboarding gate, card display with error boundary + pull-to-refresh, preferences gear (CRD-01 through CRD-04)
 
 ### Phase 4: Ask DailyCity
