@@ -697,7 +697,7 @@ import { Toaster } from "sonner";
 
 **If this table is empty:** N/A — 5 assumptions logged.
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Motion `animate()` DOM element scoping in React 19**
    - What we know: `useAnimate()` provides a scoped `ref` and `animate` function. For the pull-to-refresh, we need to animate the card container directly (not a ref-scoped child). Using `document.querySelector` or a forwarded ref should work.
