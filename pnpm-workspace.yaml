@@ -5,4 +5,3 @@ allowBuilds:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
-  - better-sqlite3
