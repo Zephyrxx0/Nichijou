@@ -39,12 +39,12 @@ Declared values from the project's 8-point scale:
 | xs | 4px | Dot indicator spacing in wizard progress row |
 | sm | 8px | Icon-to-label gaps in household checkbox rows, wizard nav button gap |
 | md | 16px | Form field bottom margin, card item interior padding |
-| lg | 20px (1.25rem) | Card item stack gap (matches existing `gap-5` in DailyCard) |
-| xl | 24px | Section padding inside wizard screen |
-| 2xl | 32px | Wizard screen vertical padding, onboarding content inset |
-| 3xl | 48px | Card header-to-items vertical rhythm |
+| lg | 24px | Section padding inside wizard screen |
+| xl | 32px | Wizard screen vertical padding, onboarding content inset |
+| 2xl | 48px | Card header-to-items vertical rhythm |
 
 **Exceptions:**
+- Card item stack gap: 20px (1.25rem) — matches existing `gap-5` class in DailyCard.tsx. This is a pre-existing pattern carried forward from Phase 2; changing it would break visual consistency with the established card component.
 - Dot indicators: minimum 44×44px touch target (WCAG 2.5.5), visible dot rendered at 10px diameter
 - Navigation buttons (Back/Continue/Done): minimum 44px height
 - Pull-to-refresh trigger zone: 80px swipe threshold before activation
@@ -58,13 +58,13 @@ Phase-relevant sizes from the DESIGN.md fixed rem scale:
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
 | Caption | 0.75rem (12px) | 400 | 1.4 | Card item timestamps, validation error messages |
-| Label | 0.875rem (14px) | 500 | 1.5 | Form field labels, checkbox labels, wizard step descriptions, meta text |
+| Label | 0.875rem (14px) | 600 | 1.5 | Form field labels, checkbox labels, wizard step descriptions, meta text |
 | Body | 1rem (16px) | 400 | 1.6 | Card item insight blocks, onboarding explanatory text, toast messages |
 | Heading | 1.25rem (20px) | 600 | 1.3 | Card date line, onboarding screen question/title, "Done" button text |
 
 **Heading text must use `text-wrap: balance`.** Body/insight text must use `text-wrap: pretty`.
 
-**Font weight range:** 400 (regular) for body and captions; 500 (medium) for labels; 600 (semibold) for headings; 700 (bold) reserved for display-level elements (日常 logotype, page titles).
+**Font weights declared:** 2 weights — 400 (regular) for body, captions, and the 日常 logotype; 600 (semibold) for headings and labels. DESIGN.md ships weights 500 and 700 in the Nunito font file but those are reserved for future use and not used in this phase.
 
 **Kanji decorative text:** The "日常" logotype in card header uses `font-family: var(--font-jp)`, weight 400, rendered at 1.75rem with `opacity` fade-in animation.
 
@@ -214,10 +214,12 @@ No third-party registries declared. Registry vetting gate: not applicable.
 └──────────────────────────────────┘
 ```
 
+**Focal point:** The screen question heading (1.25rem, weight 600) is the primary visual anchor — the user's eye lands here first, then flows down to the description, form fields, and navigation buttons.
+
 **Layout rules:**
 - Container: `max-w-[640px] mx-auto px-4 sm:px-6 py-8`
-- Dot indicators: `flex justify-center gap-2 mb-8`
-- Screen content: `mb-8`
+- Dot indicators: `flex justify-center gap-2 mb-[32px]`
+- Screen content: `mb-[32px]`
 - Nav buttons: `flex justify-between items-center`
 - "Skip for now": centered below nav buttons, `mt-4`, `text-[0.8125rem] text-[var(--ink-subtle)]`, underlined on hover
 - Screen 1 has no Back button — nav container uses `justify-end` to right-align the lone Continue button
@@ -246,8 +248,9 @@ No third-party registries declared. Registry vetting gate: not applicable.
 └──────────────────────────────────┘
 ```
 
+**Focal point:** The "日常" logotype with 600ms fade-in reveal (opacity on mount) anchors the card header — it's the first thing the user sees, signaling the card is ready.
+
 **Layout rules:**
-- Container: matches existing DailyCard — `mx-auto w-full max-w-[640px] px-4 py-6 sm:px-6`
 - Preferences gear icon: positioned in header row, right of the "日常" logotype. Rendered as a `Settings` icon from lucide, `size-4`, `text-[var(--ink-subtle)]` default, `text-[var(--primary)]` on hover. Wrapped in a 44×44px invisible touch target.
 - Card items: `flex flex-col gap-5` (matches existing)
 - Pull-to-refresh zone: entire card area is pullable. No visible indicator in resting state.
