@@ -51,8 +51,12 @@ Plans:
   4. Engine handles failures gracefully: retries on structured output validation errors with exponential backoff, falls back to a pre-generated static card on persistent failure — never crashes silently
   5. Re-Ranking Module accepts a synthetic event payload and produces a reprioritized card with items reflecting the new event context
 
-**Plans**: TBD
-**Research phase**: yes
+**Plans**: 3 plans
+**Research phase**: complete
+Plans:
+- [ ] 02-01-PLAN.md — Install AI SDK deps, create engine types, Zod schemas, provider, prompt, fallback, retry, and cache modules
+- [ ] 02-02-PLAN.md — Build engine pipeline: query-context, anomaly-detector, card-generator, re-rank, and runEngine entry point
+- [ ] 02-03-PLAN.md — API routes (card/generate, inject-event) and full integration test suite
 
 ### Phase 3: Onboarding + Daily Card
 
@@ -109,7 +113,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Data Foundation | 2/3 | In Progress|  |
-| 2. Intelligence Engine | 0/- | Not started | - |
+| 2. Intelligence Engine | 0/3 | Planned | - |
 | 3. Onboarding + Daily Card | 0/- | Not started | - |
 | 4. Ask DailyCity | 0/- | Not started | - |
 | 5. Demo Flow | 0/- | Not started | - |
