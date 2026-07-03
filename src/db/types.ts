@@ -1,4 +1,4 @@
-import { Domain } from '@/components/daily/types';
+import { Domain } from '../components/daily/types';
 
 export interface TransitObservation {
   id: number;
