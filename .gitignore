@@ -20,3 +20,7 @@ skills-lock.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+*.md
+!.planning/
+.firecrawl/
