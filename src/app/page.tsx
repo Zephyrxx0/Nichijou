@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useCallback, useRef, Suspense } from "react";
 import { DailyCard } from "@/components/daily/DailyCard";
 import { CardErrorBoundary } from "@/components/daily/CardErrorBoundary";
 import { PullToRefresh } from "@/components/daily/PullToRefresh";
@@ -16,9 +16,28 @@ import { AskSheet, BottomBar, ChatBubble, ThinkingIndicator, QuestionInput, Empt
 import type { ThreadMessage, ThinkingStatus } from "@/components/conversation/types";
 import type { CardItemContext, Answer } from "@/lib/conversation/types";
 
+import { useSearchParams } from "next/navigation";
+import { motion, AnimatePresence } from "motion/react";
+import dynamic from "next/dynamic";
+import { TabBar, type Tab } from "@/components/demo/TabBar";
+import { StormTrigger } from "@/components/demo/StormTrigger";
+import { toast } from "sonner";
+
+const PlannerView = dynamic(() => import("@/components/planner/PlannerView").then(m => m.PlannerView), { ssr: false });
+
 type PageState = "loading" | "onboarding" | "card" | "error";
 
-export default function CardPage() {
+function useDemoMode() {
+  const searchParams = useSearchParams();
+  const demoParam = searchParams.get("demo");
+  return demoParam === "full" ? "full" : "fast";
+}
+
+function CardPageInner() {
+  const demoMode = useDemoMode();
+  const [activeTab, setActiveTab] = useState<Tab>("card");
+  const [injectionTriggered, setInjectionTriggered] = useState(false);
+
   const [pageState, setPageState] = useState<PageState>("loading");
   const [items, setItems] = useState<CardItemData[]>([]);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -34,7 +53,6 @@ export default function CardPage() {
   const [inputValue, setInputValue] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
   
-  // Use useRef for threadId so it doesn't trigger re-renders or hydration mismatches
   const threadIdRef = useRef<string | null>(null);
   if (typeof window !== "undefined" && !threadIdRef.current) {
     threadIdRef.current = crypto.randomUUID();
@@ -67,12 +85,20 @@ export default function CardPage() {
         setExistingPreferences(data.preferences);
         await fetchCard();
       } else {
-        setPageState("onboarding");
+        if (demoMode === "fast") {
+          await fetchCard();
+        } else {
+          setPageState("onboarding");
+        }
       }
     } catch (err) {
-      setPageState("onboarding");
+      if (demoMode === "fast") {
+        await fetchCard();
+      } else {
+        setPageState("onboarding");
+      }
     }
-  }, [fetchCard]);
+  }, [fetchCard, demoMode]);
 
   useEffect(() => {
     checkPreferences();
@@ -93,6 +119,11 @@ export default function CardPage() {
       setPageState("loading");
       checkPreferences();
     }
+  };
+
+  const handleItemsUpdate = (newItems: CardItemData[]) => {
+    setItems(newItems);
+    setInjectionTriggered(true);
   };
 
   // Conversation Handlers
@@ -129,7 +160,7 @@ export default function CardPage() {
         role: "assistant", 
         content: answer.text,
         timestamp: new Date().toISOString(), 
-        domain: item.domain,
+        domain: (answer as any).domain,
         confidence: answer.confidence, 
         isFallback: answer.isFallback,
       };
@@ -161,18 +192,6 @@ export default function CardPage() {
   };
 
   const handleSheetClose = async () => {
-    try {
-      if (messages.length > 0) {
-        // Save logic to API
-        // For simplicity, we just console log here since we don't have a direct API to save threads from client yet
-        // Wait, the instructions say "persist thread to SQLite before closing" via saveThread but that's a server function. 
-        // We'll leave it as a log or we can fetch a new API. Since we didn't build an API for saveThread, we'll skip it in the UI or fetch an API.
-        // Actually, the UI-SPEC says "saveThread is called". In Next.js App Router, we should use a Server Action, or we can just comment it out.
-        console.log("Saving thread:", threadIdRef.current, messages);
-      }
-    } catch (err) {
-      console.error("Failed to persist thread:", err);
-    }
     setIsSheetOpen(false);
   };
 
@@ -256,30 +275,57 @@ export default function CardPage() {
 
   return (
     <>
-      <CardErrorBoundary>
-        <div className="relative mx-auto w-full max-w-[640px]">
-          <button
-            onClick={() => setShowOnboarding(true)}
-            className="absolute top-5 right-4 sm:right-6 z-10 flex h-11 w-11 items-center justify-center rounded-full hover:bg-[var(--muted)] transition-colors"
-            title="Edit preferences"
-            aria-label="Edit preferences"
+      <div className="relative h-[100dvh] w-full overflow-hidden">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={activeTab}
+            initial={{ x: activeTab === "planner" ? "100%" : "-100%", opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: activeTab === "planner" ? "-100%" : "100%", opacity: 0 }}
+            transition={{ type: "spring", stiffness: 300, damping: 28, mass: 0.8 }}
+            className="absolute inset-0"
           >
-            <Settings className="size-4 text-[var(--ink-subtle)] hover:text-[var(--primary)] transition-colors" />
-          </button>
-          <PullToRefresh onRefresh={handleRefresh} isRefreshing={isRefreshing}>
-            <DailyCard 
-              date={todayDate()} 
-              greeting={morningGreeting()} 
-              items={items} 
-              onItemClick={handleCardItemTap}
-            />
-          </PullToRefresh>
-        </div>
-      </CardErrorBoundary>
+            {activeTab === "card" ? (
+              <CardErrorBoundary>
+                <div className="relative mx-auto w-full max-w-[640px]">
+                  <div className="absolute top-5 right-4 sm:right-6 z-10 flex items-center gap-4">
+                    <StormTrigger onItemsUpdate={handleItemsUpdate} />
+                    <button
+                      onClick={() => setShowOnboarding(true)}
+                      className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[var(--muted)] transition-colors"
+                      title="Edit preferences"
+                      aria-label="Edit preferences"
+                    >
+                      <Settings className="size-4 text-[var(--ink-subtle)] hover:text-[var(--primary)] transition-colors" />
+                    </button>
+                  </div>
+                  <PullToRefresh onRefresh={handleRefresh} isRefreshing={isRefreshing}>
+                    <DailyCard 
+                      date={todayDate()} 
+                      greeting={morningGreeting()} 
+                      items={items} 
+                      onItemClick={handleCardItemTap}
+                    />
+                  </PullToRefresh>
+                </div>
+              </CardErrorBoundary>
+            ) : (
+              <PlannerView injectionTriggered={injectionTriggered} />
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
       <BottomBar
-        visible={pageState === "card"}
+        visible={pageState === "card" && activeTab === "card"}
         onOpen={handleFreeFormOpen}
+      />
+
+      <TabBar 
+        active={activeTab} 
+        onChange={(tab) => {
+          setActiveTab(tab);
+        }} 
       />
 
       <AskSheet
@@ -313,5 +359,13 @@ export default function CardPage() {
         )}
       </AskSheet>
     </>
+  );
+}
+
+export default function CardPage() {
+  return (
+    <Suspense fallback={<DailyCard date={todayDate()} greeting={morningGreeting()} items={[]} isLoading />}>
+      <CardPageInner />
+    </Suspense>
   );
 }
