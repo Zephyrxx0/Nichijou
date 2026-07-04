@@ -26,6 +26,7 @@ interface CardItemProps {
   confidence: Confidence;
   time: string;
   index: number;
+  onClick?: () => void;
 }
 
 export function CardItem({
@@ -37,9 +38,14 @@ export function CardItem({
   confidence,
   time,
   index,
+  onClick,
 }: CardItemProps) {
   return (
     <article
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } : undefined}
       className={cn(
         "card-item group relative cursor-pointer overflow-hidden rounded-[20px] bg-[var(--surface-raised)] px-5 py-4",
         "shadow-[0_1px_3px_oklch(0_0_0/0.06)]",

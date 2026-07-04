@@ -11,7 +11,8 @@ export function DailyCard({
   items,
   isLoading = false,
   className,
-}: DailyCardProps) {
+  onItemClick,
+}: DailyCardProps & { onItemClick?: (item: any) => void }) {
   const [animated, setAnimated] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -60,7 +61,7 @@ export function DailyCard({
         ) : items.length === 0 ? (
           <EmptyState />
         ) : (
-          items.map((item, i) => <CardItem key={item.id} {...item} index={i} />)
+          items.map((item, i) => <CardItem key={item.id} {...item} index={i} onClick={onItemClick ? () => onItemClick(item) : undefined} />)
         )}
       </div>
     </div>

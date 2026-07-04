@@ -78,8 +78,11 @@
   --domain-reports: oklch(0.72 0.10 270);
 
   --state-success: oklch(0.65 0.14 155);
-  --state-warning: oklch(0.73 0.14 75);
   --state-error: oklch(0.60 0.18 20);
+
+  --z-bottom-bar: 210;
+  --z-sheet-backdrop: 250;
+  --z-sheet: 350;
 
   --z-dropdown: 100;
   --z-sticky: 200;
@@ -127,6 +130,10 @@
   --state-success: oklch(0.70 0.10 155);
   --state-warning: oklch(0.75 0.10 75);
   --state-error: oklch(0.65 0.14 20);
+
+  --z-bottom-bar: 210;
+  --z-sheet-backdrop: 250;
+  --z-sheet: 350;
 }
 
 @layer base {
@@ -139,6 +146,16 @@
     font-family: var(--font-ui), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
+}
+
+@keyframes bubble-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-bubble-enter {
+  animation: bubble-enter 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
 }
 
 @keyframes card-enter {
@@ -155,6 +172,11 @@
 @keyframes pulse-wave {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 0.7; }
+}
+
+.animate-pulse-dot {
+  animation: pulse-wave 1.5s ease-in-out infinite;
+  will-change: opacity;
 }
 
 .animate-card-enter {
