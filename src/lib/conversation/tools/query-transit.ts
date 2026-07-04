@@ -2,7 +2,7 @@ import { tool } from 'ai';
 import { z } from 'zod';
 import { getDB } from '@/db';
 import { getTransitByWard, getTransitStatsByRoute } from '@/db/queries/transit';
-import { resolveWardId } from './index';
+import { resolveWardId } from './utils';
 
 export const queryTransit = tool({
   description: 'Query transit observations and delays by ward. Use when questions involve commuting, CTA, buses, trains, delays, or transit routes.',
@@ -12,11 +12,7 @@ export const queryTransit = tool({
     dateTo: z.string().optional().describe('The end date in YYYY-MM-DD format. Optional.'),
     route: z.string().optional().describe('Specific transit route to query for stats (e.g. "22 Clark"). Optional.')
   }),
-  inputExamples: [
-    { input: { ward: "downtown", dateFrom: "2026-07-04" } },
-    { input: { ward: "downtown", dateFrom: "2026-07-01", dateTo: "2026-07-04", route: "22 Clark" } },
-  ],
-  execute: async ({ ward, dateFrom, route }) => {
+  execute: async ({ ward, dateFrom, route }: { ward: string; dateFrom: string; route?: string }) => {
     try {
       const wardId = resolveWardId(ward);
       const db = getDB();
@@ -46,4 +42,4 @@ export const queryTransit = tool({
       throw new Error(`Tool execution failed: ${e.message}`);
     }
   }
-});
+} as any);

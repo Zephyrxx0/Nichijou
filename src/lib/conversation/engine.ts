@@ -50,7 +50,6 @@ export async function handleQuestion(
           toolName: tc.toolName as string,
           input: tc.input as Record<string, unknown>,
         }))),
-      responseMessages: result.responseMessages,
       isFallback: false,
     };
   } catch (error) {

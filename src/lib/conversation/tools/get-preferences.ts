@@ -6,10 +6,7 @@ import type { UserPreferencesRow } from '@/db/types';
 export const getPreferences = tool({
   description: 'Query user preferences including their home ward, commute corridor, and household signals. Call this first when the user asks about "my commute", "my neighborhood", "my ward", or uses other personal references.',
   parameters: z.object({}),
-  inputExamples: [
-    { input: {} }
-  ],
-  execute: async () => {
+  execute: async (_args: any) => {
     try {
       const db = getDB();
       const pref = db.prepare('SELECT * FROM user_preferences LIMIT 1').get() as UserPreferencesRow | undefined;
@@ -47,4 +44,4 @@ export const getPreferences = tool({
       throw new Error(`Tool execution failed: ${e.message}`);
     }
   }
-});
+} as any);

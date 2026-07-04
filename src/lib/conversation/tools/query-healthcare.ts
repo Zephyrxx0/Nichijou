@@ -2,7 +2,7 @@ import { tool } from 'ai';
 import { z } from 'zod';
 import { getDB } from '@/db';
 import { getHealthcareByWard } from '@/db/queries/healthcare';
-import { resolveWardId } from './index';
+import { resolveWardId } from './utils';
 
 export const queryHealthcare = tool({
   description: 'Query healthcare observations by ward. Returns clinic wait times, service availability, and facility types. Use when asked about clinics, hospitals, pharmacies, or healthcare wait times.',
@@ -10,10 +10,7 @@ export const queryHealthcare = tool({
     ward: z.string().describe('The ward name (downtown, midtown, riverside, suburbs, industrial) or numeric ID (1-50).'),
     dateFrom: z.string().describe('The start date in YYYY-MM-DD format (e.g., 2026-06-25).'),
   }),
-  inputExamples: [
-    { input: { ward: "downtown", dateFrom: "2026-07-04" } },
-  ],
-  execute: async ({ ward, dateFrom }) => {
+  execute: async ({ ward, dateFrom }: { ward: string; dateFrom: string }) => {
     try {
       const wardId = resolveWardId(ward);
       const db = getDB();
@@ -47,4 +44,4 @@ export const queryHealthcare = tool({
       throw new Error(`Tool execution failed: ${e.message}`);
     }
   }
-});
+} as any);

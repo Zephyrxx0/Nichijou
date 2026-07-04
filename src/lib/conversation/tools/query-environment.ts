@@ -2,7 +2,7 @@ import { tool } from 'ai';
 import { z } from 'zod';
 import { getDB } from '@/db';
 import { getEnvironmentByWard } from '@/db/queries/environment';
-import { resolveWardId } from './index';
+import { resolveWardId } from './utils';
 
 export const queryEnvironment = tool({
   description: 'Query environment observations by ward, including Air Quality (AQI), PM2.5, PM10, and noise levels. Use for questions about air quality, alerts, or park safety.',
@@ -10,10 +10,7 @@ export const queryEnvironment = tool({
     ward: z.string().describe('The ward name (downtown, midtown, riverside, suburbs, industrial) or numeric ID (1-50).'),
     dateFrom: z.string().describe('The start date in YYYY-MM-DD format (e.g., 2026-06-25).'),
   }),
-  inputExamples: [
-    { input: { ward: "downtown", dateFrom: "2026-07-04" } },
-  ],
-  execute: async ({ ward, dateFrom }) => {
+  execute: async ({ ward, dateFrom }: { ward: string; dateFrom: string }) => {
     try {
       const wardId = resolveWardId(ward);
       const db = getDB();
@@ -46,4 +43,4 @@ export const queryEnvironment = tool({
       throw new Error(`Tool execution failed: ${e.message}`);
     }
   }
-});
+} as any);
