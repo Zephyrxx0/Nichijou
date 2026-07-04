@@ -25,7 +25,7 @@ created: 2026-07-04
 | Preset | base-nova (from `components.json`) |
 | Component library | base-ui/react (shadcn v4 core) |
 | Icon library | lucide-react (v1.23.0) |
-| Font | Nunito (`--font-ui`) weights 400/500/600/700/800; Zen Kaku Gothic New (`--font-jp`) for decorative Japanese text |
+| Font | Nunito (`--font-ui`) weights 400/600; Zen Kaku Gothic New (`--font-jp`) for decorative Japanese text |
 
 **Source:** `components.json` (style: base-nova, iconLibrary: lucide), `src/app/layout.tsx` (font imports), CONTEXT.md D-05 (map layout), ADR-0004 (shadcn-map).
 
@@ -70,9 +70,9 @@ Declared values (multiples of 4):
 | Label | 11px (0.6875rem) | 400 | 1.0 | Timestamps, ward popup metadata, data strip counters |
 | Body | 13px (0.8125rem) | 400 | 1.625 | Card item summary/insight, popup description, toast text |
 | Heading | 14px (0.875rem) | 600 | 1.375 | Card item titles, tab labels, popup headings, data strip labels |
-| Display | 20px (1.25rem) | 700 | 1.375 | Date heading, greeting, section titles |
+| Display | 20px (1.25rem) | 600 | 1.375 | Date heading, greeting, section titles |
 
-**Weight declarations:** 400 (regular) for body/label content; 600 (semibold) for headings. Display at 700 (bold) is the only 700 usage — restricted to the daily date heading.
+**Weight declarations:** 400 (regular) for body/label content; 600 (semibold) for headings and display text (20px). Exactly 2 font weights.
 
 **Font stack:** `var(--font-ui), system-ui, sans-serif` — declared in `--font-sans` and `--font-heading` at `@theme inline` level. Nunito is the variable font loaded at `--font-ui`. Japanese decorative text (日) uses `var(--font-jp)` (Zen Kaku Gothic New) at 28px (1.75rem).
 
@@ -206,6 +206,11 @@ Declared values (multiples of 4):
    │  My Card │ City Pulse  │     ← TabBar (fixed, shared)
    └──────────┴─────────────┘
 ```
+
+### Visual Hierarchy (Focal Points)
+
+- **Resident View ("My Card"):** The greeting/date heading (`Display` typography, 20px) is the primary visual anchor — draws the eye first, establishes the morning-card identity. Card items stack below, each with domain accent bars providing secondary visual weight.
+- **Planner View ("City Pulse"):** The Leaflet heatmap dominates the viewport — it fills ~85% of the screen and is the primary focal point. The BottomDataStrip is secondary, providing context without competing for attention.
 
 ### Tab Bar (Bottom, Fixed)
 
