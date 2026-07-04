@@ -13,7 +13,7 @@ DailyCity delivers a hackathon-ready demo that takes the user from a 60-second o
 
 - [ ] **Phase 1: Data Foundation** — SQLite schema, 7-day seed pipeline with anomaly patterns, typed queries, WAL/indexes, anomaly verification test
 - [x] **Phase 2: Intelligence Engine** — Domain fusion, anomaly detection, card generation with decision-phrasing, error recovery, rate limiting, re-ranking module (completed 2026-07-03)
-- [ ] **Phase 3: Onboarding + Daily Card** — 3-screen onboarding flow, personalization persistence, animated card UI with domain badges, pre-generated cache, error boundaries
+- [x] **Phase 3: Onboarding + Daily Card** — 3-screen onboarding flow, personalization persistence, animated card UI with domain badges, pre-generated cache, error boundaries (completed 2026-07-03)
 - [ ] **Phase 4: Ask DailyCity** — Tap-to-ask from card items, free-form Q&A, multi-hop cross-domain reasoning, capped agent loop, confident answer generation
 - [ ] **Phase 5: Demo Flow** — Storm injection trigger, card re-rank, Planner View with Leaflet map, signal spike visualization, full walkthrough without page reload
 
@@ -72,16 +72,16 @@ Plans:
   4. If live card generation fails, an error boundary displays a static fallback card instead of crashing the page
   5. Onboarding preferences are persisted to SQLite and visibly influence card content on the next card load
 
-**Plans**: 3 plans
+**Plans**: 3/3 plans complete
 **UI hint**: yesPlans:
 **Wave 1**
 
-- [ ] 03-01-PLAN.md — API route for preferences persistence (ONB-03), CardErrorBoundary (CRD-05), shadcn sonner/input/checkbox + Toaster
-- [ ] 03-02-PLAN.md — Onboarding wizard UI: WizardProgress, WardPicker, HouseholdSignals, DomainInterests, OnboardingWizard container (ONB-01, ONB-02), PullToRefresh wrapper
+- [x] 03-01-PLAN.md — API route for preferences persistence (ONB-03), CardErrorBoundary (CRD-05), shadcn sonner/input/checkbox + Toaster
+- [x] 03-02-PLAN.md — Onboarding wizard UI: WizardProgress, WardPicker, HouseholdSignals, DomainInterests, OnboardingWizard container (ONB-01, ONB-02), PullToRefresh wrapper
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 03-03-PLAN.md — CardPage integration: onboarding gate, card display with error boundary + pull-to-refresh, preferences gear (CRD-01 through CRD-04)
+- [x] 03-03-PLAN.md — CardPage integration: onboarding gate, card display with error boundary + pull-to-refresh, preferences gear (CRD-01 through CRD-04)
 
 ### Phase 4: Ask DailyCity
 
@@ -123,6 +123,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Data Foundation | 2/3 | In Progress|  |
 | 2. Intelligence Engine | 3/3 | Complete   | 2026-07-03 |
-| 3. Onboarding + Daily Card | 0/- | Not started | - |
+| 3. Onboarding + Daily Card | 3/3 | Complete   | 2026-07-03 |
 | 4. Ask DailyCity | 0/- | Not started | - |
 | 5. Demo Flow | 0/- | Not started | - |

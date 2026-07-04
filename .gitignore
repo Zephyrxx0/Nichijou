@@ -13,7 +13,7 @@ skills-lock.json
 
 # misc
 .DS_Store
-
+.ignore
 # env files
 .env*
 
