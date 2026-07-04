@@ -116,11 +116,17 @@ Plans:
   4. The full demo walkthrough runs without page reload: morning card → tap-to-ask → free-form ask → storm injection → card re-rank → planner zoom-out
 
 **Plans**: 3 plans
-**UI hint**: yes
-Plans:
+**UI hint**: yesPlans:
+**Wave 1**
 
 - [ ] 05-01-PLAN.md — Foundation: map dependencies, ward centroids, planner_aggregates seeding, planner queries, GET /api/planner/signals, CSS tokens (DMO-03 data layer)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
 - [ ] 05-02-PLAN.md — Planner View: PlannerErrorBoundary, PlannerMap with leaflet.heat, WardPopup, BottomDataStrip, SignalRipple, PlannerView container, /planner page (DMO-03, DMO-04)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
 - [ ] 05-03-PLAN.md — Demo Integration: TabBar, StormTrigger, CardPage modifications (demo mode, slide transitions, tab navigation), BottomBar adjustment (DMO-01, DMO-02, DMO-05)
 
 ## Progress
