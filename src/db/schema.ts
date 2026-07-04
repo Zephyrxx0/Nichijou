@@ -127,11 +127,17 @@ export function createSchema(db: Database.Database): void {
     );
 
     CREATE INDEX IF NOT EXISTS idx_planner_ward ON planner_aggregates (ward_id, domain);
-  `);
 
-  try {
-    db.exec(`ALTER TABLE user_preferences ADD COLUMN domain_interests TEXT NOT NULL DEFAULT '[]';`);
-  } catch (e) {
-    // Ignore error if column already exists
-  }
+    CREATE TABLE IF NOT EXISTS conversation_threads (
+      id TEXT PRIMARY KEY,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      messages_json TEXT NOT NULL,
+      last_question TEXT,
+      last_answer TEXT,
+      card_domain TEXT,
+      card_insight TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_threads_created ON conversation_threads (created_at);
+  `);
 }
