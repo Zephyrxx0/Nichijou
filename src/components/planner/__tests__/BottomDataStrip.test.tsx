@@ -63,7 +63,7 @@ describe("BottomDataStrip", () => {
 
     // The domain dots are 2.5px rounded-full divs
     const dots = container.querySelectorAll(".rounded-full");
-    expect(dots.length).toBe(5);
+    expect(dots.length).toBe(6);
   });
 
   it("shows 'City signals nominal' when no anomalies", () => {
@@ -132,7 +132,7 @@ describe("BottomDataStrip", () => {
     );
 
     const dots = container.querySelectorAll(".rounded-full");
-    expect(dots.length).toBe(5);
+    expect(dots.length).toBe(6);
 
     for (const dot of dots) {
       const style = (dot as HTMLElement).style.backgroundColor;

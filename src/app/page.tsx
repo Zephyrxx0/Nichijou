@@ -160,7 +160,7 @@ function CardPageInner() {
         role: "assistant", 
         content: answer.text,
         timestamp: new Date().toISOString(), 
-        domain: (answer as any).domain,
+        domain: answer.domain,
         confidence: answer.confidence, 
         isFallback: answer.isFallback,
       };
@@ -231,7 +231,7 @@ function CardPageInner() {
         role: "assistant", 
         content: answer.text,
         timestamp: new Date().toISOString(), 
-        domain: (answer as any).domain,
+        domain: answer.domain,
         confidence: answer.confidence, 
         isFallback: answer.isFallback,
       };

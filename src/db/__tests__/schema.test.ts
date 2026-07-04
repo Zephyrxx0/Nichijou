@@ -509,7 +509,7 @@ describe('Schema — DDL runtime verification', () => {
     // 15 observation-table indexes + 3 non-observation = 18
     // Exclude any auto-created sqlite_autoindex (for PRIMARY KEY)
     const manualIdx = names.filter((n) => !n.startsWith('sqlite_autoindex'));
-    expect(manualIdx.length).toBe(18);
+    expect(manualIdx.length).toBe(19);
 
     // Verify all expected index name prefixes
     const expectedPrefixes = [

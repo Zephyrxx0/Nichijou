@@ -2,15 +2,11 @@
 
 import type { ThinkingStatus } from './types';
 
+import { domainColors } from '@/lib/domain/tokens';
+
 function domainColorForTool(toolName: string): string {
-  switch (toolName) {
-    case 'queryTransit': return 'var(--domain-transit)';
-    case 'queryEnvironment': return 'var(--domain-environment)';
-    case 'queryHealthcare': return 'var(--domain-healthcare)';
-    case 'queryCommunity': return 'var(--domain-community)';
-    case 'queryReports': return 'var(--domain-reports)';
-    default: return 'var(--primary)';
-  }
+  const domain = toolName.replace('query', '').toLowerCase();
+  return domainColors[domain] || 'var(--primary)';
 }
 
 export function ThinkingIndicator({ status }: { status: ThinkingStatus }) {

@@ -26,6 +26,7 @@ vi.mock("next/navigation", () => ({
     replace: vi.fn(),
     prefetch: vi.fn(),
   }),
+  useSearchParams: () => new URLSearchParams({ demo: "full" }),
 }));
 
 // Mock sonner toast
@@ -38,7 +39,7 @@ vi.mock("sonner", () => ({
 
 // Mock CardItem as a default export (works around CardErrorBoundary's broken import)
 vi.mock("@/components/daily/CardItem", () => ({
-  default: ({ domain, title, index }: { domain: string; title: string; index: number }) =>
+  CardItem: ({ domain, title, index }: { domain: string; title: string; index: number }) =>
     React.createElement("div", {
       "data-testid": "card-item",
       "data-domain": domain,
@@ -142,6 +143,9 @@ vi.mock("lucide-react", () => ({
   HeartPulse: () => React.createElement("span", { "data-icon": "heart-pulse" }),
   Users: () => React.createElement("span", { "data-icon": "users" }),
   FileText: () => React.createElement("span", { "data-icon": "file-text" }),
+  ScrollText: () => React.createElement("span", { "data-icon": "scroll-text" }),
+  Zap: () => React.createElement("span", { "data-icon": "zap" }),
+  Map: () => React.createElement("span", { "data-icon": "map" }),
 }));
 
 // ── Setup ──────────────────────────────────────────────────────────
