@@ -19,6 +19,7 @@ export interface RankedAnomaly {
   z_score: number | null;
   severity: string;
   day: string;
+  ward_id?: number;
 }
 
 export interface DomainContext {

@@ -7,20 +7,9 @@ export function queryPlannerAggregates(db: Database.Database): PlannerAggregate[
 
 export function queryWardAnomalies(db: Database.Database, since: string): Array<{ward_id: number; domain: string; count: number; max_severity: string}> {
   return db.prepare(`
-    SELECT obs.ward_id, a.domain, COUNT(*) as count, MAX(a.severity) as max_severity
-    FROM anomalies a
-    JOIN (
-      SELECT observation_id, ward_id FROM transit_observations
-      UNION ALL
-      SELECT observation_id, ward_id FROM environment_observations
-      UNION ALL
-      SELECT observation_id, ward_id FROM healthcare_observations
-      UNION ALL
-      SELECT observation_id, ward_id FROM community_observations
-      UNION ALL
-      SELECT observation_id, ward_id FROM reports_observations
-    ) obs ON a.observation_id = obs.observation_id
-    WHERE a.detected_at >= ?
-    GROUP BY obs.ward_id, a.domain
+    SELECT ward_id, domain, COUNT(*) as count, MAX(severity) as max_severity
+    FROM anomalies
+    WHERE detected_at >= ? AND ward_id IS NOT NULL
+    GROUP BY ward_id, domain
   `).all(since) as Array<{ward_id: number; domain: string; count: number; max_severity: string}>;
 }

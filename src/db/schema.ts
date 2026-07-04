@@ -100,6 +100,7 @@ export function createSchema(db: Database.Database): void {
       z_score REAL,
       severity TEXT NOT NULL DEFAULT 'medium',
       observation_id INTEGER,
+      ward_id INTEGER,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 

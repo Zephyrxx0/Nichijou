@@ -7,8 +7,10 @@ import { getHealthcareStatsByFacility } from "@/db/queries/healthcare";
 import { getCommunityByCategory } from "@/db/queries/community";
 import { getReportsByType } from "@/db/queries/reports";
 
+import { seedStartDate } from "@/lib/domain/constants";
+
 export function queryAllDomains(db: Database.Database): DomainContext[] {
-  const since = "2026-06-25";
+  const since = seedStartDate();
 
   // Transit
   const transitStats = getTransitStatsByRoute(db, "22 Clark", since);

@@ -16,7 +16,8 @@ export function detectAndRankAnomalies(db: Database.Database): RankedAnomaly[] {
         description: `Bus delay spike on ${r.day}: ${r.day_avg.toFixed(1)} min avg`,
         z_score: r.z_score,
         severity: Math.abs(r.z_score) > 3 ? "high" : "medium",
-        day: r.day
+        day: r.day,
+        ward_id: r.ward_id
       });
     }
   }
@@ -31,7 +32,8 @@ export function detectAndRankAnomalies(db: Database.Database): RankedAnomaly[] {
         description: `AQI spike on ${r.day}: ${r.day_avg.toFixed(1)}`,
         z_score: r.z_score,
         severity: Math.abs(r.z_score) > 3 ? "high" : "medium",
-        day: r.day
+        day: r.day,
+        ward_id: r.ward_id
       });
     }
   }
@@ -46,7 +48,8 @@ export function detectAndRankAnomalies(db: Database.Database): RankedAnomaly[] {
         description: `Pharmacy wait creep on ${r.day}: ${r.day_avg.toFixed(1)} min`,
         z_score: r.deviation, // Using deviation as proxy for ranking
         severity: r.deviation > 10 ? "high" : "medium",
-        day: r.day
+        day: r.day,
+        ward_id: r.ward_id
       });
     }
   }
@@ -61,7 +64,8 @@ export function detectAndRankAnomalies(db: Database.Database): RankedAnomaly[] {
         description: `Program participation anomaly on ${r.day}: ${r.day_avg.toFixed(1)}`,
         z_score: r.z_score,
         severity: Math.abs(r.z_score) > 3 ? "high" : "medium",
-        day: r.day
+        day: r.day,
+        ward_id: r.ward_id
       });
     }
   }
@@ -76,7 +80,8 @@ export function detectAndRankAnomalies(db: Database.Database): RankedAnomaly[] {
         description: `Noise report resolution anomaly on ${r.day}: ${r.day_avg.toFixed(1)} hrs`,
         z_score: r.z_score,
         severity: Math.abs(r.z_score) > 3 ? "high" : "medium",
-        day: r.day
+        day: r.day,
+        ward_id: r.ward_id
       });
     }
   }

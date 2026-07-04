@@ -30,7 +30,7 @@ export function detectAnomaliesZScore(
   filterColumn: string,
   filterValue: string,
   threshold: number = 2.0
-): Array<{day: string, day_avg: number, z_score: number, is_anomaly: number}> {
+): Array<{day: string, day_avg: number, z_score: number, is_anomaly: number, ward_id: number}> {
   if (!ALLOWED_TABLES.has(tableName)) throw new Error(`Invalid table name: ${tableName}`);
   if (!ALLOWED_COLUMNS.has(valueColumn)) throw new Error(`Invalid value column: ${valueColumn}`);
   if (!ALLOWED_COLUMNS.has(filterColumn)) throw new Error(`Invalid filter column: ${filterColumn}`);
@@ -39,7 +39,8 @@ export function detectAnomaliesZScore(
     WITH daily_stats AS (
       SELECT 
         date(observed_at) as day,
-        AVG(${valueColumn}) as day_avg
+        AVG(${valueColumn}) as day_avg,
+        MAX(ward_id) as ward_id
       FROM ${tableName}
       WHERE ${filterColumn} = ?
       GROUP BY date(observed_at)
@@ -54,11 +55,12 @@ export function detectAnomaliesZScore(
       d.day,
       d.day_avg,
       (d.day_avg - g.global_avg) / NULLIF(g.global_stddev, 0) as z_score,
-      CASE WHEN ABS((d.day_avg - g.global_avg) / NULLIF(g.global_stddev, 0)) > ? THEN 1 ELSE 0 END as is_anomaly
+      CASE WHEN ABS((d.day_avg - g.global_avg) / NULLIF(g.global_stddev, 0)) > ? THEN 1 ELSE 0 END as is_anomaly,
+      d.ward_id
     FROM daily_stats d
     CROSS JOIN global_stats g
     ORDER BY d.day ASC
-  `).all(filterValue, threshold) as Array<{day: string, day_avg: number, z_score: number, is_anomaly: number}>;
+  `).all(filterValue, threshold) as Array<{day: string, day_avg: number, z_score: number, is_anomaly: number, ward_id: number}>;
 }
 
 export function detectAnomaliesMovingAvg(
@@ -68,7 +70,7 @@ export function detectAnomaliesMovingAvg(
   filterColumn: string,
   filterValue: string,
   deviationThreshold: number = 5.0
-): Array<{day: string, day_avg: number, ma_3day: number, deviation: number, is_anomaly: number}> {
+): Array<{day: string, day_avg: number, ma_3day: number, deviation: number, is_anomaly: number, ward_id: number}> {
   if (!ALLOWED_TABLES.has(tableName)) throw new Error(`Invalid table name: ${tableName}`);
   if (!ALLOWED_COLUMNS.has(valueColumn)) throw new Error(`Invalid value column: ${valueColumn}`);
   if (!ALLOWED_COLUMNS.has(filterColumn)) throw new Error(`Invalid filter column: ${filterColumn}`);
@@ -77,7 +79,8 @@ export function detectAnomaliesMovingAvg(
     WITH daily_stats AS (
       SELECT 
         date(observed_at) as day,
-        AVG(${valueColumn}) as day_avg
+        AVG(${valueColumn}) as day_avg,
+        MAX(ward_id) as ward_id
       FROM ${tableName}
       WHERE ${filterColumn} = ?
       GROUP BY date(observed_at)
@@ -86,6 +89,7 @@ export function detectAnomaliesMovingAvg(
       SELECT 
         day,
         day_avg,
+        ward_id,
         AVG(day_avg) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) as ma_3day,
         ROW_NUMBER() OVER (ORDER BY day) as rn
       FROM daily_stats
@@ -95,8 +99,9 @@ export function detectAnomaliesMovingAvg(
       day_avg,
       ma_3day,
       (day_avg - ma_3day) as deviation,
-      CASE WHEN (day_avg - ma_3day) > ? AND rn >= 3 THEN 1 ELSE 0 END as is_anomaly
+      CASE WHEN (day_avg - ma_3day) > ? AND rn >= 3 THEN 1 ELSE 0 END as is_anomaly,
+      ward_id
     FROM moving_stats
     ORDER BY day ASC
-  `).all(filterValue, deviationThreshold) as Array<{day: string, day_avg: number, ma_3day: number, deviation: number, is_anomaly: number}>;
+  `).all(filterValue, deviationThreshold) as Array<{day: string, day_avg: number, ma_3day: number, deviation: number, is_anomaly: number, ward_id: number}>;
 }
