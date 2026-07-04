@@ -3,20 +3,22 @@
 import React, { useState, useEffect, useCallback, useRef, Suspense } from "react";
 import { DailyCard } from "@/components/daily/DailyCard";
 import { CardErrorBoundary } from "@/components/daily/CardErrorBoundary";
-import { PullToRefresh } from "@/components/daily/PullToRefresh";
+import { HistoryView } from "@/components/daily/HistoryView";
 import { OnboardingWizard } from "@/components/onboarding/OnboardingWizard";
 import { todayDate, morningGreeting } from "@/components/daily/HourlyData";
-import { Settings } from "lucide-react";
+import { Settings, RefreshCw } from "lucide-react";
+import { cn } from "@/lib/utils";
 import type { CardItemData } from "@/components/daily/types";
 import { STATIC_FALLBACK_CARD } from "@/lib/engine/fallback";
 import { UserPreferencesRow } from "@/db/types";
 
 // Conversation imports
-import { AskSheet, BottomBar, ChatBubble, ThinkingIndicator, QuestionInput, EmptyState } from "@/components/conversation";
+import { AskSheet, FloatingChatInput, ChatBubble, ThinkingIndicator, QuestionInput, EmptyState } from "@/components/conversation";
 import type { ThreadMessage, ThinkingStatus } from "@/components/conversation/types";
 import type { CardItemContext, Answer } from "@/lib/conversation/types";
 
 import { useSearchParams } from "next/navigation";
+import { motion, AnimatePresence } from "motion/react";
 import dynamic from "next/dynamic";
 import { TabBar, type Tab } from "@/components/demo/TabBar";
 import { TabContainer } from "@/components/layout/TabContainer";
@@ -52,7 +54,7 @@ function CardPageInner() {
   const [thinkingStatus, setThinkingStatus] = useState<ThinkingStatus | null>(null);
   const [inputValue, setInputValue] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
-  
+
   const threadIdRef = useRef<string | null>(null);
   if (typeof window !== "undefined" && !threadIdRef.current) {
     threadIdRef.current = crypto.randomUUID();
@@ -127,59 +129,6 @@ function CardPageInner() {
   };
 
   // Conversation Handlers
-  const handleCardItemTap = async (item: CardItemData) => {
-    const context: CardItemContext = { domain: item.domain, insight: item.insight };
-    setCardItemContext(context);
-    setSheetMode("tap");
-    setMessages([]);
-    setIsSheetOpen(true);
-    setIsProcessing(true);
-    setThinkingStatus({ toolName: "queryTransit", label: `Looking into ${item.domain}...`, status: "running" });
-    if (typeof window !== "undefined") {
-      threadIdRef.current = crypto.randomUUID();
-    }
-
-    const userMsg: ThreadMessage = {
-      id: typeof window !== "undefined" ? crypto.randomUUID() : 'id', 
-      role: "user", 
-      content: item.insight,
-      timestamp: new Date().toISOString(), 
-      domain: item.domain,
-    };
-    setMessages([userMsg]);
-
-    try {
-      const res = await fetch("/api/conversation/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: item.insight, messages: [], cardItemContext: context }),
-      });
-      const answer: Answer = await res.json();
-      const assistantMsg: ThreadMessage = {
-        id: typeof window !== "undefined" ? crypto.randomUUID() : 'id', 
-        role: "assistant", 
-        content: answer.text,
-        timestamp: new Date().toISOString(), 
-        domain: answer.domain,
-        confidence: answer.confidence, 
-        isFallback: answer.isFallback,
-      };
-      setMessages(prev => [...prev, assistantMsg]);
-    } catch {
-      const errorMsg: ThreadMessage = {
-        id: typeof window !== "undefined" ? crypto.randomUUID() : 'id', 
-        role: "assistant",
-        content: "I couldn't get an answer this time. Try asking again in a moment.",
-        timestamp: new Date().toISOString(), 
-        isFallback: true,
-      };
-      setMessages(prev => [...prev, errorMsg]);
-    } finally {
-      setThinkingStatus(null);
-      setIsProcessing(false);
-    }
-  };
-
   const handleFreeFormOpen = () => {
     setSheetMode("free-form");
     setCardItemContext(undefined);
@@ -203,8 +152,8 @@ function CardPageInner() {
     setThinkingStatus({ toolName: "synthesis", label: "Thinking...", status: "running" });
 
     const userMsg: ThreadMessage = {
-      id: typeof window !== "undefined" ? crypto.randomUUID() : 'id', 
-      role: "user", 
+      id: typeof window !== "undefined" ? crypto.randomUUID() : 'id',
+      role: "user",
       content: q,
       timestamp: new Date().toISOString(),
     };
@@ -227,21 +176,21 @@ function CardPageInner() {
       });
       const answer: Answer = await res.json();
       const assistantMsg: ThreadMessage = {
-        id: typeof window !== "undefined" ? crypto.randomUUID() : 'id', 
-        role: "assistant", 
+        id: typeof window !== "undefined" ? crypto.randomUUID() : 'id',
+        role: "assistant",
         content: answer.text,
-        timestamp: new Date().toISOString(), 
+        timestamp: new Date().toISOString(),
         domain: answer.domain,
-        confidence: answer.confidence, 
+        confidence: answer.confidence,
         isFallback: answer.isFallback,
       };
       setMessages(prev => [...prev, assistantMsg]);
     } catch (err) {
       const errorMsg: ThreadMessage = {
-        id: typeof window !== "undefined" ? crypto.randomUUID() : 'id', 
+        id: typeof window !== "undefined" ? crypto.randomUUID() : 'id',
         role: "assistant",
         content: "I couldn't get an answer this time. Try tapping a card item for a quick context-based reply, or ask again in a moment.",
-        timestamp: new Date().toISOString(), 
+        timestamp: new Date().toISOString(),
         isFallback: true,
       };
       setMessages(prev => [...prev, errorMsg]);
@@ -275,46 +224,91 @@ function CardPageInner() {
 
   return (
     <>
+      {/* Ambient background shapes to breathe life into the bland background */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[var(--background)]">
+        <div className="absolute -left-[15%] -top-[10%] h-[600px] w-[600px] rounded-[40%] bg-[var(--primary)]/10 blur-[120px] animate-[spin_40s_linear_infinite]" />
+        <div className="absolute -right-[20%] top-[30%] h-[500px] w-[500px] rounded-full bg-[var(--accent)]/20 blur-[100px]" />
+        <div className="absolute left-[25%] top-[60%] h-[450px] w-[450px] rounded-[30%] bg-amber-500/10 blur-[120px] animate-[spin_60s_linear_infinite_reverse]" />
+      </div>
+
       <TabContainer
         activeTab={activeTab}
         cardTab={
           <CardErrorBoundary>
-            <div className="relative mx-auto w-full max-w-[640px]">
-              <div className="absolute top-5 right-4 sm:right-6 z-10 flex items-center gap-4">
+            <div className="mx-auto w-full max-w-[640px] px-4 pb-32 pt-6 sm:px-6">
+              {/* Top action row — inline, not absolute */}
+              <div className="mb-6 flex items-center justify-end gap-3">
+                <button
+                  onClick={() => handleRefresh()}
+                  disabled={isRefreshing}
+                  className={cn(
+                    "flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface-raised)] text-[var(--ink-muted)] shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-all hover:bg-[var(--ink-muted)]/10 hover:text-[var(--foreground)] hover:shadow-md active:scale-[0.94]",
+                    isRefreshing && "opacity-70 pointer-events-none"
+                  )}
+                  title="Refresh cards"
+                  aria-label="Refresh cards"
+                >
+                  <RefreshCw className={cn("size-5 transition-colors", isRefreshing && "animate-spin")} />
+                </button>
                 <StormTrigger onItemsUpdate={handleItemsUpdate} />
                 <button
                   onClick={() => setShowOnboarding(true)}
-                  className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[var(--muted)] transition-colors"
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface-raised)] text-[var(--ink-muted)] shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-all hover:bg-[var(--ink-muted)]/10 hover:text-[var(--foreground)] hover:shadow-md active:scale-[0.94]"
                   title="Edit preferences"
                   aria-label="Edit preferences"
                 >
-                  <Settings className="size-4 text-[var(--ink-subtle)] hover:text-[var(--primary)] transition-colors" />
+                  <Settings className="size-5 transition-colors" />
                 </button>
               </div>
-              <PullToRefresh onRefresh={handleRefresh} isRefreshing={isRefreshing}>
-                <DailyCard 
-                  date={todayDate()} 
-                  greeting={morningGreeting()} 
-                  items={items} 
-                  onItemClick={handleCardItemTap}
-                />
-              </PullToRefresh>
+
+              {/* Greeting header */}
+              <header className="mb-6 flex items-end justify-between">
+                <div>
+                  <p className="text-[0.8125rem] leading-relaxed text-[var(--ink-muted)] text-wrap-balance">
+                    {morningGreeting()}
+                  </p>
+                  <h2 className="mt-0.5 text-[1.25rem] font-bold leading-snug text-[var(--foreground)] text-wrap-balance">
+                    {todayDate()}
+                  </h2>
+                </div>
+                <span
+                  className="select-none text-[1.75rem] leading-none tracking-tight text-[var(--ink-subtle)]"
+                  aria-hidden="true"
+                  style={{ fontFamily: "var(--font-jp), serif" }}
+                >
+                  日常
+                </span>
+              </header>
+
+              <DailyCard
+                date=""
+                greeting=""
+                items={items}
+              />
+
+              {/* Loading skeletons — shown under the stack when refreshing */}
+              {isRefreshing && items.length === 0 && (
+                <p className="mt-6 text-center text-[0.8125rem] text-[var(--ink-muted)]">
+                  Generating fresh cards…
+                </p>
+              )}
             </div>
           </CardErrorBoundary>
         }
+        historyTab={<HistoryView injectionTriggered={injectionTriggered} />}
         plannerTab={<PlannerView injectionTriggered={injectionTriggered} />}
       />
 
-      <BottomBar
+      <FloatingChatInput
         visible={pageState === "card" && activeTab === "card" && !isSheetOpen}
         onOpen={handleFreeFormOpen}
       />
 
-      <TabBar 
-        active={activeTab} 
+      <TabBar
+        active={activeTab}
         onChange={(tab) => {
           setActiveTab(tab);
-        }} 
+        }}
       />
 
       <AskSheet
@@ -330,22 +324,40 @@ function CardPageInner() {
           />
         }
       >
-        {messages.length === 0 && !isProcessing && (
-          <EmptyState 
-            onSuggestionSelect={(text) => {
-              setInputValue(text);
-              handleQuestionSubmit(text);
-            }} 
-          />
-        )}
-        
+        <AnimatePresence initial={false}>
+          {messages.length === 0 && !isProcessing && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+            >
+              <EmptyState
+                onSuggestionSelect={(text) => {
+                  setInputValue(text);
+                  handleQuestionSubmit(text);
+                }}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {messages.map((msg, i) => (
           <ChatBubble key={msg.id} message={msg} index={i} />
         ))}
-        
-        {thinkingStatus && (
-          <ThinkingIndicator status={thinkingStatus} />
-        )}
+
+        <AnimatePresence>
+          {thinkingStatus && (
+            <motion.div
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.15 }}
+            >
+              <ThinkingIndicator status={thinkingStatus} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </AskSheet>
     </>
   );

@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
-import { animate } from "motion";
 import { toast } from "sonner";
 import { WizardProgress } from "./WizardProgress";
 import { WardPicker } from "./WardPicker";
@@ -24,7 +22,6 @@ interface OnboardingWizardProps {
 }
 
 export function OnboardingWizard({ onComplete, initialData }: OnboardingWizardProps) {
-  const router = useRouter();
   const [step, setStep] = useState(0);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -60,16 +57,11 @@ export function OnboardingWizard({ onComplete, initialData }: OnboardingWizardPr
         throw new Error("Failed to save");
       }
 
-      const el = document.getElementById("wizard-container");
-      if (el) {
-        await animate(
-          el,
-          { opacity: [1, 0] },
-          { duration: 0.2, ease: [0.33, 0, 0.67, 0] }
-        );
+      if (onComplete) {
+        onComplete();
+      } else {
+        window.location.href = "/";
       }
-      
-      router.push("/");
     } catch (error) {
       toast.error("Couldn't save preferences", {
         description: "Check your connection and try again.",
@@ -83,7 +75,7 @@ export function OnboardingWizard({ onComplete, initialData }: OnboardingWizardPr
     if (onComplete) {
       onComplete();
     } else {
-      router.push("/");
+      window.location.href = "/";
     }
   };
 
@@ -98,7 +90,7 @@ export function OnboardingWizard({ onComplete, initialData }: OnboardingWizardPr
       <WizardProgress currentStep={step} />
 
       <div className="mb-[32px] min-h-[300px] relative">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="sync" initial={false}>
           <motion.div
             key={step}
             initial={{ opacity: 0, x: 20 }}
@@ -146,8 +138,15 @@ export function OnboardingWizard({ onComplete, initialData }: OnboardingWizardPr
         </AnimatePresence>
       </div>
 
-      <div className={`flex items-center ${step === 0 ? "justify-end" : "justify-between"}`}>
-        {step > 0 && (
+      <div className="flex items-center justify-between mt-4 border-t border-[var(--border)] pt-4">
+        {step === 0 ? (
+          <button
+            onClick={handleSkip}
+            className="inline-flex items-center min-h-[40px] py-2 text-[0.8125rem] text-[var(--ink-subtle)] underline-offset-2 hover:underline cursor-pointer active:scale-[0.96] transition-transform"
+          >
+            Skip for now
+          </button>
+        ) : (
           <Button variant="outline" onClick={handleBack} disabled={isSaving}>
             Back
           </Button>
@@ -160,13 +159,6 @@ export function OnboardingWizard({ onComplete, initialData }: OnboardingWizardPr
           {step === 2 ? "Done" : "Continue"}
         </Button>
       </div>
-
-      <button
-        onClick={handleSkip}
-        className="block mx-auto mt-4 text-[0.8125rem] text-[var(--ink-subtle)] underline-offset-2 hover:underline cursor-pointer"
-      >
-        Skip for now
-      </button>
     </div>
   );
 }

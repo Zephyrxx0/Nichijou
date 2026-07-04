@@ -28,7 +28,7 @@ export class PlannerErrorBoundary extends Component<Props, State> {
           <h2 className="text-[1.25rem] font-bold leading-snug text-[var(--foreground)]">
             City Pulse
           </h2>
-          <p className="mt-2 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
+          <p className="mt-2 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)] text-wrap-pretty">
             Unable to load the city map. Please try refreshing.
           </p>
         </div>

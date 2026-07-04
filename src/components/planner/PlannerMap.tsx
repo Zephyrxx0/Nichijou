@@ -118,7 +118,7 @@ export function PlannerMap({ aggregates, anomalyCounts, onWardTap }: PlannerMapP
         url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
         attribution="&copy; OpenStreetMap contributors &copy; CARTO"
       />
-      <MapZoomControl />
+      <MapZoomControl position="bottom-20 right-4" />
       <HeatmapOverlay aggregates={aggregates} anomalyCounts={anomalyCounts} />
       <TapHandler onWardTap={onWardTap} />
     </ShadcnMap>

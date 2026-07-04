@@ -36,7 +36,7 @@ export function CardItem({
         "shadow-[0_1px_3px_oklch(0_0_0/0.06)]",
         "transition-transform duration-200 ease-out-expo",
         "hover:shadow-[0_2px_6px_oklch(0_0_0/0.10)]",
-        "active:scale-[0.98] active:shadow-[0_1px_2px_oklch(0_0_0/0.04)]",
+        "active:scale-[0.96] active:shadow-[0_1px_2px_oklch(0_0_0/0.04)]",
         "focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]",
         "animate-card-enter"
       )}
@@ -54,7 +54,7 @@ export function CardItem({
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <span
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-base leading-none"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-base leading-none pt-[1px]"
             style={{ backgroundColor: "var(--domain-color)" }}
             role="img"
             aria-label={domainLabels[domain]}
@@ -65,22 +65,22 @@ export function CardItem({
             <h3 className="text-sm font-semibold leading-snug text-[var(--foreground)] text-wrap-balance">
               {title}
             </h3>
-            <p className="mt-0.5 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)]">
+            <p className="mt-0.5 text-[0.8125rem] leading-relaxed text-[var(--ink-muted)] text-wrap-pretty">
               {summary}
             </p>
           </div>
         </div>
         <time
-          className="shrink-0 text-[0.6875rem] leading-none text-[var(--ink-subtle)] pt-0.5"
+          className="shrink-0 text-[0.6875rem] leading-none text-[var(--ink-subtle)] pt-0.5 tabular-nums"
           dateTime={time}
         >
           {formatTime(time)}
         </time>
       </div>
 
-      <div
-        className={cn(
-          "mt-3 rounded-xl px-3 py-2.5 text-[0.8125rem] leading-relaxed",
+        <div
+          className={cn(
+            "mt-3 rounded-[8px] px-3 py-2.5 text-[0.8125rem] leading-relaxed",
           confidence === "low"
             ? "border border-dashed border-[var(--muted-foreground)]/30 bg-[var(--muted)]/50"
             : "bg-[var(--muted)]/60"
@@ -101,13 +101,13 @@ export function CardItemSkeleton() {
       <div className="flex items-center gap-2.5">
         <div className="h-8 w-8 shrink-0 rounded-full bg-[var(--muted)] animate-pulse" />
         <div className="flex flex-1 flex-col gap-1.5">
-          <div className="h-3.5 w-3/5 rounded-md bg-[var(--muted)] animate-pulse" />
-          <div className="h-2.5 w-4/5 rounded-md bg-[var(--muted)] animate-pulse" />
+          <div className="h-3.5 w-3/5 rounded-[10px] bg-[var(--muted)] animate-pulse" />
+          <div className="h-2.5 w-4/5 rounded-[10px] bg-[var(--muted)] animate-pulse" />
         </div>
       </div>
       <div className="mt-3 flex flex-col gap-1.5">
-        <div className="h-2.5 w-full rounded-md bg-[var(--muted)] animate-pulse" />
-        <div className="h-2.5 w-5/6 rounded-md bg-[var(--muted)] animate-pulse" />
+        <div className="h-2.5 w-full rounded-[10px] bg-[var(--muted)] animate-pulse" />
+        <div className="h-2.5 w-5/6 rounded-[10px] bg-[var(--muted)] animate-pulse" />
       </div>
     </div>
   );

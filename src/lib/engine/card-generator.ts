@@ -5,6 +5,7 @@ import { cardOutputSchema } from "./schema";
 import { FEW_SHOT_SYSTEM_PROMPT, buildContextPrompt } from "./prompt";
 import { STATIC_FALLBACK_CARD } from "./fallback";
 import { withRetry } from "./retry";
+import { pickDomainImage } from "@/lib/domain/images";
 import type { DomainContext, RankedAnomaly } from "./types";
 import type { CardItemData } from "@/components/daily/types";
 import crypto from "crypto";
@@ -44,7 +45,7 @@ export async function generateCardItems(context: DomainContext[], anomalies: Ran
     return await withRetry(async () => {
       try {
         const { output } = await generateText({
-          model: googleProvider("gemini-2.0-flash"),
+          model: googleProvider("gemini-2.5-flash-lite"),
           output: Output.object({
             schema: cardOutputSchema,
             name: "DailyCard",
@@ -54,8 +55,8 @@ export async function generateCardItems(context: DomainContext[], anomalies: Ran
           prompt: contextJSON + "\n" + userPrompt,
           temperature: 0,
           maxRetries: 0,
-          maxOutputTokens: 2048,
-          // @ts-ignore - experimental feature in AI SDK
+          maxOutputTokens: 4096,
+          // @ts-ignore - experimental_repairText removed from types in AI SDK v7
           experimental_repairText: repairText
         });
 
@@ -63,10 +64,18 @@ export async function generateCardItems(context: DomainContext[], anomalies: Ran
             throw new Error("No items generated");
         }
 
-        return output.items.map((item: any) => ({
-          ...item,
-          id: crypto.randomUUID()
-        }));
+        return output.items.map((item: any) => {
+          const id = crypto.randomUUID();
+          const imageUrl = (typeof item.imageUrl === "string" && item.imageUrl.startsWith("http"))
+            ? item.imageUrl
+            : pickDomainImage(item.domain, id);
+          return {
+            ...item,
+            id,
+            imageUrl,
+            details: Array.isArray(item.details) ? item.details.filter((d: unknown) => typeof d === "string" && d.trim()) : undefined,
+          };
+        });
       } catch (error) {
         if (error && typeof error === 'object' && 'name' in error && error.name === 'NoObjectGeneratedError') {
           console.warn("[CardGenerator] NoObjectGeneratedError caught", error);

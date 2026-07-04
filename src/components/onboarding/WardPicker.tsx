@@ -96,7 +96,7 @@ export function WardPicker({
           )}
 
           {isOpen && filteredWards.length > 0 && (
-            <ul className="absolute left-0 right-0 top-full mt-1 max-h-[240px] overflow-y-auto rounded-[16px] bg-[var(--surface-raised)] shadow-[0_4px_12px_oklch(0_0_0/0.08)] z-10 border border-[var(--border)]">
+            <ul className="absolute left-0 right-0 top-full mt-1 max-h-[240px] overflow-y-auto rounded-[16px] bg-[var(--surface-raised)] shadow-[0_4px_12px_oklch(0_0_0/0.08)] z-10 border border-[var(--border)] animate-in fade-in slide-in-from-top-2 duration-150">
               {filteredWards.map((w) => (
                 <li
                   key={w.number}
@@ -104,7 +104,7 @@ export function WardPicker({
                     e.preventDefault();
                     handleSelect(w.number);
                   }}
-                  className="px-4 py-3 cursor-pointer hover:bg-[var(--surface)] text-[var(--foreground)]"
+                  className="px-4 py-3.5 cursor-pointer hover:bg-[var(--surface)] active:bg-[var(--accent-muted)] text-[var(--foreground)] transition-colors"
                 >
                   {w.label}
                 </li>
@@ -125,7 +125,7 @@ export function WardPicker({
             placeholder="e.g. 22 Clark, Red Line"
             className="w-full rounded-[16px] border border-[var(--border)] bg-[var(--surface-raised)] px-4 py-3 text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
           />
-          <div className="text-right text-[0.75rem] text-[var(--ink-subtle)]">
+          <div className="text-right text-[0.75rem] text-[var(--ink-subtle)] tabular-nums">
             {commuteCorridor.length}/100
           </div>
         </div>

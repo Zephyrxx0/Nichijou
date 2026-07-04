@@ -1,4 +1,5 @@
 import type { CardItemData } from "@/components/daily/types";
+import { pickDomainImage } from "@/lib/domain/images";
 
 export const STATIC_FALLBACK_CARD: CardItemData[] = [
   {
@@ -9,7 +10,13 @@ export const STATIC_FALLBACK_CARD: CardItemData[] = [
     summary: "No major delays reported",
     insight: "Your regular transit lines are operating normally this morning. No weather or traffic impacts expected.",
     confidence: "high",
-    time: new Date().toISOString()
+    time: new Date().toISOString(),
+    imageUrl: pickDomainImage("transit", "fallback-transit"),
+    details: [
+      "All bus routes on the north side reporting on-time arrivals",
+      "Blue and Red lines running with normal headways",
+      "No construction detours active on your commute corridor",
+    ],
   },
   {
     id: "fallback-environment",
@@ -19,7 +26,13 @@ export const STATIC_FALLBACK_CARD: CardItemData[] = [
     summary: "Good conditions for outdoor activities",
     insight: "No environmental alerts in your area. Particulate levels remain within the standard range for the season.",
     confidence: "high",
-    time: new Date().toISOString()
+    time: new Date().toISOString(),
+    imageUrl: pickDomainImage("environment", "fallback-environment"),
+    details: [
+      "AQI reading at 42 — well within the good range",
+      "Pollen levels moderate, highest in early morning hours",
+      "UV index 3 — sunscreen recommended for extended outdoor time",
+    ],
   },
   {
     id: "fallback-healthcare",
@@ -29,7 +42,13 @@ export const STATIC_FALLBACK_CARD: CardItemData[] = [
     summary: "Standard healthcare availability",
     insight: "No unusual wait times or closures reported at clinics in your ward.",
     confidence: "high",
-    time: new Date().toISOString()
+    time: new Date().toISOString(),
+    imageUrl: pickDomainImage("healthcare", "fallback-healthcare"),
+    details: [
+      "3 pharmacies within 1 mile all confirmed open until 9 PM",
+      "Nearest urgent care center reporting under 20 min wait",
+      "Flu shot appointments available at two nearby locations",
+    ],
   },
   {
     id: "fallback-community",
@@ -39,7 +58,13 @@ export const STATIC_FALLBACK_CARD: CardItemData[] = [
     summary: "Community centers open",
     insight: "Regular programming at local community centers is proceeding as scheduled.",
     confidence: "medium",
-    time: new Date().toISOString()
+    time: new Date().toISOString(),
+    imageUrl: pickDomainImage("community", "fallback-community"),
+    details: [
+      "After-school programs running at full capacity this week",
+      "Saturday farmers market confirmed at the usual location",
+      "Ward budget hearing scheduled for next Thursday at 6 PM",
+    ],
   },
   {
     id: "fallback-reports",
@@ -49,6 +74,12 @@ export const STATIC_FALLBACK_CARD: CardItemData[] = [
     summary: "Standard response times",
     insight: "311 request processing is proceeding at typical rates for your ward.",
     confidence: "medium",
-    time: new Date().toISOString()
-  }
+    time: new Date().toISOString(),
+    imageUrl: pickDomainImage("reports", "fallback-reports"),
+    details: [
+      "Average 311 response time: 2.3 days for non-urgent requests",
+      "Pothole repair requests trending down week-over-week",
+      "Graffiti removal backlog cleared in your ward zone",
+    ],
+  },
 ];

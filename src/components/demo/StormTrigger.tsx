@@ -55,9 +55,9 @@ export function StormTrigger({ onItemsUpdate }: StormTriggerProps) {
           handleInject();
         }
       }}
-      className="inline-flex items-center gap-1 text-[11px] text-[var(--ink-subtle)] hover:text-[var(--primary)] hover:underline focus:outline-hidden"
+      className="inline-flex h-12 items-center gap-2 rounded-full bg-[var(--surface-raised)] px-4 text-[13px] font-semibold tracking-wide text-[var(--ink-muted)] shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-all hover:bg-amber-500 hover:text-white hover:shadow-md active:scale-[0.94] focus:outline-hidden"
     >
-      <Zap size={10} />
+      <Zap size={14} className="fill-current" />
       <span>Inject Storm</span>
     </button>
   );

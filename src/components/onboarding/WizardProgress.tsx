@@ -16,7 +16,7 @@ export function WizardProgress({ currentStep }: WizardProgressProps) {
         >
           <div
             className={cn(
-              "h-[10px] w-[10px] rounded-full transition-all duration-300 ease-out-expo",
+              "h-[10px] w-[10px] rounded-full transition-[background-color,box-shadow] duration-300 ease-out-expo",
               step === currentStep
                 ? "bg-[var(--primary)] ring-2 ring-[var(--border-strong)] ring-offset-2 animate-[pulse-wave_2s_infinite]"
                 : "bg-[var(--accent-muted)]"

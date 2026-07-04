@@ -26,10 +26,10 @@ describe("provider", () => {
   });
 
   test("googleProvider returns a model object when called with model ID", () => {
-    const model = googleProvider("gemini-2.0-flash");
+    const model = googleProvider("gemini-2.5-flash-lite");
     expect(model).toBeDefined();
     expect(model.provider).toBe("google");
-    expect(model.modelId).toBe("gemini-2.0-flash");
+    expect(model.modelId).toBe("gemini-2.5-flash-lite");
   });
 
   test("rate-limited fetch passes through non-429 responses", async () => {

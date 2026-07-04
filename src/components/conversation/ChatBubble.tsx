@@ -21,7 +21,7 @@ export function ChatBubble({ message, index }: BubbleProps) {
         className="ml-auto mr-0 mb-4 max-w-[80%] rounded-[16px] bg-[var(--muted)] px-4 py-2.5 text-sm animate-bubble-enter"
         style={{ animationDelay: `${index * 60}ms` }}
       >
-        <p className="text-[var(--foreground)] leading-relaxed">{message.content}</p>
+        <p className="text-[var(--foreground)] leading-relaxed text-wrap-pretty">{message.content}</p>
       </article>
     );
   }
@@ -50,13 +50,13 @@ export function ChatBubble({ message, index }: BubbleProps) {
         >
           {domainLabel}
         </span>
-        <time className="text-[11px] text-[var(--ink-subtle)]">
+        <time className="text-[11px] text-[var(--ink-subtle)] tabular-nums">
           {formatTime(message.timestamp)}
         </time>
       </div>
 
       <p className={cn(
-        "text-sm leading-relaxed text-[var(--foreground)]",
+        "text-sm leading-relaxed text-[var(--foreground)] text-wrap-pretty",
         message.confidence === "medium" && "opacity-85"
       )}>
         {message.content}

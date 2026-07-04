@@ -3,10 +3,11 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { PlannerMap } from "./PlannerMap";
 import { BottomDataStrip } from "./BottomDataStrip";
+import { Search, Bookmark } from "lucide-react";
 
 import { PlannerErrorBoundary } from "./PlannerErrorBoundary";
 import { PlannerAggregate } from "@/db/types";
-import { createRoot, type Root } from "react-dom/client";
+
 import { WardPopup } from "./WardPopup";
 import L from "leaflet";
 
@@ -19,8 +20,8 @@ interface PlannerSignals {
 export function PlannerView({ injectionTriggered }: { injectionTriggered?: boolean }) {
   const [viewState, setViewState] = useState<"loading" | "ready" | "error">("loading");
   const [signals, setSignals] = useState<PlannerSignals | null>(null);
+  const [selectedWardId, setSelectedWardId] = useState<number | null>(null);
   const pollCountRef = useRef(0);
-  const popupRootRef = useRef<Root | null>(null);
   const wasEverReady = useRef(false);
 
   const fetchSignals = useCallback(async () => {
@@ -58,37 +59,17 @@ export function PlannerView({ injectionTriggered }: { injectionTriggered?: boole
     }
   }, [injectionTriggered, fetchSignals]);
 
-  const handleWardTap = useCallback((wardId: number, latlng: L.LatLng, map: L.Map) => {
-    if (!signals) return;
-    
-    // Calculate breakdown
-    const wardAggs = signals.aggregates.filter(a => a.ward_id === wardId);
-    const breakdown: Record<string, number> = {};
-    wardAggs.forEach(a => {
-      breakdown[a.domain] = Math.round(a.avg_value);
-    });
+  const handleWardTap = useCallback((wardId: number) => {
+    setSelectedWardId(wardId);
+  }, []);
 
-    const wardAnomalies = signals.anomalyCounts.filter(a => a.ward_id === wardId);
-    const topAnomaly = wardAnomalies.length > 0 ? `${wardAnomalies[0].domain} anomaly (${wardAnomalies[0].max_severity})` : undefined;
-
-    const popupContent = document.createElement("div");
-    
-    // Use React 18 createRoot
-    if (!popupRootRef.current) {
-      popupRootRef.current = createRoot(popupContent);
-    }
-    
-    popupRootRef.current.render(<WardPopup wardId={wardId} domainBreakdown={breakdown} topAnomaly={topAnomaly} />);
-
-    L.popup({
-      closeButton: true,
-      autoClose: true,
-      className: "ward-popup",
-    })
-      .setLatLng(latlng)
-      .setContent(popupContent)
-      .openOn(map);
-  }, [signals]);
+  const selectedWardAggs = selectedWardId ? signals?.aggregates.filter(a => a.ward_id === selectedWardId) || [] : [];
+  const selectedWardBreakdown: Record<string, number> = {};
+  selectedWardAggs.forEach(a => {
+    selectedWardBreakdown[a.domain] = Math.round(a.avg_value);
+  });
+  const selectedWardAnomalies = selectedWardId ? signals?.anomalyCounts.filter(a => a.ward_id === selectedWardId) || [] : [];
+  const topAnomaly = selectedWardAnomalies.length > 0 ? `${selectedWardAnomalies[0].domain} anomaly (${selectedWardAnomalies[0].max_severity})` : undefined;
 
   if (viewState === "loading") {
     return (
@@ -110,17 +91,57 @@ export function PlannerView({ injectionTriggered }: { injectionTriggered?: boole
     <div className="relative h-full w-full overflow-hidden bg-[var(--background)]">
       <PlannerErrorBoundary>
         <div className="absolute inset-0 pb-12">
-
           <PlannerMap 
             aggregates={signals?.aggregates || []} 
             anomalyCounts={signals?.anomalyCounts || []} 
             onWardTap={handleWardTap}
           />
         </div>
+
+        {/* Top Search & Favorites Bar */}
+        <div className="absolute top-4 left-4 right-4 z-[400] flex items-center gap-3">
+          <div className="relative flex-1 group">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-[var(--ink-muted)] group-focus-within:text-[var(--primary)] transition-colors" />
+            <input 
+              type="text" 
+              placeholder="Search locations or wards..." 
+              className="w-full h-12 pl-11 pr-4 bg-[var(--surface-raised)]/90 backdrop-blur-xl border border-[var(--border)] rounded-full shadow-lg text-[var(--foreground)] placeholder-[var(--ink-subtle)] text-[15px] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30 focus:border-[var(--primary)] transition-all"
+            />
+          </div>
+          <button 
+            className="flex shrink-0 items-center justify-center size-12 bg-[var(--surface-raised)]/90 backdrop-blur-xl border border-[var(--border)] rounded-full shadow-lg text-[var(--ink-muted)] hover:text-[var(--primary)] transition-colors active:scale-95"
+            aria-label="Favorites"
+          >
+            <Bookmark className="size-5" />
+          </button>
+        </div>
+
         <BottomDataStrip 
           anomalyCounts={signals?.anomalyCounts || []} 
           aggregates={signals?.aggregates || null} 
         />
+        
+        {/* Floating Overlay Card instead of Leaflet Popup */}
+        {selectedWardId && (
+          <>
+            {/* Focus backdrop */}
+            <div 
+              className="absolute inset-0 z-[390] bg-black/30 backdrop-blur-[2px] animate-in fade-in duration-300"
+              onClick={() => setSelectedWardId(null)}
+            />
+            {/* Centered Menu */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[400] w-[90%] max-w-[340px] animate-in zoom-in-95 fade-in duration-300">
+              <div className="bg-[var(--surface-raised)]/95 backdrop-blur-xl shadow-2xl rounded-lg border border-[var(--border)] overflow-hidden">
+                <WardPopup 
+                  wardId={selectedWardId} 
+                  domainBreakdown={selectedWardBreakdown} 
+                  topAnomaly={topAnomaly} 
+                  onClose={() => setSelectedWardId(null)}
+                />
+              </div>
+            </div>
+          </>
+        )}
       </PlannerErrorBoundary>
     </div>
   );

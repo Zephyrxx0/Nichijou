@@ -22,7 +22,7 @@ vi.mock("ai", () => ({
 
 // Mock google provider
 vi.mock("@/lib/engine/provider", () => ({
-  googleProvider: vi.fn().mockReturnValue("gemini-2.0-flash"),
+  googleProvider: vi.fn().mockReturnValue("gemini-2.5-flash-lite"),
 }));
 
 // Mock retry

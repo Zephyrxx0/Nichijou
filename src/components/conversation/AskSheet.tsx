@@ -42,7 +42,7 @@ export function AskSheet({ isOpen, onClose, children, cardItemDomain, onBeforeCl
   };
 
   return (
-    <AnimatePresence>
+    <AnimatePresence initial={false}>
       {isOpen && (
         <>
           {/* Backdrop */}
@@ -59,7 +59,7 @@ export function AskSheet({ isOpen, onClose, children, cardItemDomain, onBeforeCl
           <motion.div
             initial={{ y: "100%" }}
             animate={{ y: "0%" }}
-            exit={{ y: "100%" }}
+            exit={{ y: 40, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 28, mass: 0.8 }}
             className="fixed bottom-0 left-0 right-0 z-[var(--z-sheet)] mx-auto flex h-[75vh] w-full max-w-[640px] flex-col rounded-t-[20px] bg-[var(--surface-raised)] pb-[calc(32px+env(safe-area-inset-bottom,0px))]"
           >
@@ -78,7 +78,7 @@ export function AskSheet({ isOpen, onClose, children, cardItemDomain, onBeforeCl
               <button 
                 onClick={handleClose}
                 aria-label="Close conversation"
-                className="flex h-6 w-6 items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-subtle)]"
+                className="flex h-10 w-10 items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-subtle)] active:scale-[0.96] transition-transform rounded-full"
               >
                 <X className="h-5 w-5" />
               </button>

@@ -3,7 +3,8 @@ export type Domain =
   | "environment"
   | "healthcare"
   | "community"
-  | "reports";
+  | "reports"
+  | "general";
 
 export type Confidence = "high" | "medium" | "low";
 
@@ -16,6 +17,8 @@ export interface CardItemData {
   insight: string;
   confidence: Confidence;
   time: string;
+  imageUrl?: string;
+  details?: string[];
 }
 
 export interface DailyCardProps {

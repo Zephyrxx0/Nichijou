@@ -30,13 +30,13 @@ export function BottomDataStrip({ anomalyCounts, aggregates }: BottomDataStripPr
   const totalAnomalies = anomalyCounts.reduce((acc, ac) => acc + ac.count, 0);
 
   return (
-    <div className="absolute bottom-0 w-full h-12 z-30 flex items-center justify-between px-4 bg-[var(--surface-raised)]/90 backdrop-blur border-t border-[var(--border)]">
+    <div className="absolute bottom-0 w-full h-12 z-30 flex items-center justify-between px-4 bg-[var(--surface-raised)]/90 backdrop-blur border-t border-[var(--border)] pb-safe">
       <div className="flex gap-1.5 items-center">
         {Object.entries(domainColors).map(([domain, color]) => (
           <div key={domain} className="w-[2.5px] h-[2.5px] rounded-full" style={{ backgroundColor: color }} />
         ))}
       </div>
-      <div className="text-[0.6875rem] text-[var(--ink-muted)]">
+      <div className="text-[0.6875rem] text-[var(--ink-muted)] tabular-nums">
         {affectedWards > 0 ? (
           <span>{affectedWards} wards affected · {totalAnomalies} signals</span>
         ) : (

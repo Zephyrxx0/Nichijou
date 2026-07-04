@@ -111,7 +111,7 @@ export function PullToRefresh({ children, onRefresh, isRefreshing }: PullToRefre
           )}
         />
         {showThreshold && (
-          <span className="mt-2 text-[0.875rem] text-[var(--ink-muted)]">
+          <span className="mt-2 text-[0.875rem] text-[var(--ink-muted)] animate-in fade-in duration-150">
             Release to refresh
           </span>
         )}

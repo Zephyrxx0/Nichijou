@@ -28,16 +28,17 @@ export function HouseholdSignals({ signals, onToggle }: HouseholdSignalsProps) {
       </div>
 
       <div className="space-y-3">
-        {SIGNALS.map((signal) => {
+        {SIGNALS.map((signal, index) => {
           const isChecked = signals.includes(signal.id);
           return (
             <div
               key={signal.id}
               onClick={() => onToggle(signal.id)}
               className={cn(
-                "flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 transition-colors hover:bg-[var(--surface-raised)]",
-                isChecked && "border-[var(--primary)]"
+                "flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl bg-[var(--surface)] px-4 py-3 shadow-[0_0_0_1px_var(--border)] hover:bg-[var(--surface-raised)] hover:shadow-md active:scale-[0.96] transition-[background-color,transform,box-shadow] animate-card-enter",
+                isChecked && "shadow-[0_0_0_2px_var(--primary)]"
               )}
+              style={{ animationDelay: `${index * 60}ms` }}
             >
               <Checkbox checked={isChecked} onCheckedChange={() => onToggle(signal.id)} className={cn(!isChecked && "border-[var(--border)] bg-[var(--accent-muted)]")} />
               <span className="text-[0.875rem] text-[var(--foreground)]">

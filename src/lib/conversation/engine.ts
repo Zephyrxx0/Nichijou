@@ -24,7 +24,7 @@ export async function handleQuestion(
   try {
     const result = await withRetry(async () => {
       return await generateText({
-        model: googleProvider('gemini-2.0-flash'),
+        model: googleProvider('gemini-2.5-flash-lite'),
         instructions,
         messages,
         tools: allTools,
@@ -40,8 +40,10 @@ export async function handleQuestion(
       ? result.steps.find(s => s.toolCalls.length > 0)?.toolCalls[0].toolName.replace('query', '').toLowerCase() || 'general'
       : 'general';
 
+    const finalAnswerText = result.text.trim() || "I've checked the latest data, but I'm having trouble summarizing it right now. Could you be more specific?";
+
     return {
-      text: result.text,
+      text: finalAnswerText,
       confidence,
       domain: domain as any,
       toolCalls: result.steps
@@ -53,7 +55,8 @@ export async function handleQuestion(
       isFallback: false,
     };
   } catch (error) {
-    console.error('[Conversation] generateText failed:', error);
+    console.error('[Conversation] generateText failed:', error instanceof Error ? error.message : error);
+    console.error('[Conversation] Full error:', JSON.stringify(error, Object.getOwnPropertyNames(error)));
     return getFallbackAnswer(cardItemContext?.domain, userQuestion);
   }
 }
