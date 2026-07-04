@@ -3,10 +3,10 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { PlannerMap } from "./PlannerMap";
 import { BottomDataStrip } from "./BottomDataStrip";
-import { SignalRipple } from "./SignalRipple";
+
 import { PlannerErrorBoundary } from "./PlannerErrorBoundary";
 import { PlannerAggregate } from "@/db/types";
-import { createRoot } from "react-dom/client";
+import { createRoot, type Root } from "react-dom/client";
 import { WardPopup } from "./WardPopup";
 import L from "leaflet";
 
@@ -19,9 +19,9 @@ interface PlannerSignals {
 export function PlannerView({ injectionTriggered }: { injectionTriggered?: boolean }) {
   const [viewState, setViewState] = useState<"loading" | "ready" | "error">("loading");
   const [signals, setSignals] = useState<PlannerSignals | null>(null);
-  const [affectedWardIds, setAffectedWardIds] = useState<number[]>([]);
   const pollCountRef = useRef(0);
-  const popupRootRef = useRef<any>(null);
+  const popupRootRef = useRef<Root | null>(null);
+  const wasEverReady = useRef(false);
 
   const fetchSignals = useCallback(async () => {
     try {
@@ -30,13 +30,14 @@ export function PlannerView({ injectionTriggered }: { injectionTriggered?: boole
       const data = await res.json();
       setSignals(data);
       setViewState("ready");
+      wasEverReady.current = true;
     } catch (err) {
       console.error("[PlannerView] Error fetching signals:", err);
-      if (viewState !== "ready") {
+      if (!wasEverReady.current) {
         setViewState("error");
       }
     }
-  }, [viewState]);
+  }, []);
 
   useEffect(() => {
     fetchSignals();
@@ -109,17 +110,12 @@ export function PlannerView({ injectionTriggered }: { injectionTriggered?: boole
     <div className="relative h-full w-full overflow-hidden bg-[var(--background)]">
       <PlannerErrorBoundary>
         <div className="absolute inset-0 pb-12">
+
           <PlannerMap 
             aggregates={signals?.aggregates || []} 
             anomalyCounts={signals?.anomalyCounts || []} 
             onWardTap={handleWardTap}
           />
-          {affectedWardIds.length > 0 && (
-            <SignalRipple 
-              affectedWardIds={affectedWardIds} 
-              onComplete={() => setAffectedWardIds([])} 
-            />
-          )}
         </div>
         <BottomDataStrip 
           anomalyCounts={signals?.anomalyCounts || []} 
