@@ -38,12 +38,12 @@ created: 2026-07-04
 
 | Task ID | Plan | Wave | Requirement | Threat Ref | Secure Behavior | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|------------|-----------------|-----------|-------------------|-------------|--------|
-| 04-01-01 | 01 | 1 | ASK-06 | — | N/A (tools, no security) | unit | `pnpm test -- tests/conversation/engine.test.ts` | ❌ W0 | ⬜ pending |
-| 04-01-02 | 01 | 1 | ASK-03,04,06 | — | N/A (tools, no security) | unit | `pnpm test -- tests/conversation/tools.test.ts` | ❌ W0 | ⬜ pending |
-| 04-01-03 | 01 | 1 | ASK-03,05,06 | — | Input validation (Zod) | integration | `pnpm test -- tests/conversation/api.test.ts` | ❌ W0 | ⬜ pending |
-| 04-02-01 | 02 | 2 | ASK-01,02 | — | N/A (UI rendering) | integration | `pnpm test -- tests/conversation/ask-sheet.test.tsx` | ❌ W0 | ⬜ pending |
-| 04-02-02 | 02 | 2 | ASK-01 | — | N/A (UI components) | integration | `pnpm test -- tests/conversation/ask-sheet.test.tsx` | ❌ W0 | ⬜ pending |
-| 04-02-03 | 02 | 2 | ASK-02 | — | N/A (UI integration) | integration | `pnpm test -- tests/conversation/free-form.test.tsx` | ❌ W0 | ⬜ pending |
+| 04-01-01 | 01 | 1 | ASK-06 | — | N/A (tools, no security) | unit | `pnpm test -- src/lib/conversation/__tests__/engine.test.ts` | ✅ | ✅ green |
+| 04-01-02 | 01 | 1 | ASK-03,04,06 | — | N/A (tools, no security) | unit | `pnpm test -- src/lib/conversation/__tests__/tools.test.ts` | ✅ | ✅ green |
+| 04-01-03 | 01 | 1 | ASK-03,05,06 | — | Input validation (Zod) | integration | `pnpm test -- src/app/api/conversation/ask/__tests__/route.test.ts` | ✅ | ✅ green |
+| 04-02-01 | 02 | 2 | ASK-01,02 | — | N/A (UI rendering) | integration | `pnpm test -- src/components/conversation/__tests__/ask-sheet.test.tsx` | ✅ | ✅ green |
+| 04-02-02 | 02 | 2 | ASK-01 | — | N/A (UI components) | integration | `pnpm test -- src/components/conversation/__tests__/ask-sheet.test.tsx` | ✅ | ✅ green |
+| 04-02-03 | 02 | 2 | ASK-02 | — | N/A (UI integration) | integration | `pnpm test -- src/components/conversation/__tests__/ask-sheet.test.tsx` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -51,14 +51,14 @@ created: 2026-07-04
 
 ## Wave 0 Requirements
 
-- [x] `tests/conversation/engine.test.ts` — unit tests for `handleQuestion()`, `inferConfidence()`, `buildInstructions()`
-- [x] `tests/conversation/tools.test.ts` — unit tests for tool `execute()` functions: success, validation error, empty results, ward mapping
-- [x] `tests/conversation/api.test.ts` — integration test for `POST /api/conversation/ask`: valid question, missing question, fallback on engine failure
-- [x] `tests/conversation/ask-sheet.test.tsx` — component test for AskSheet: renders, opens/closes, shows chat bubbles
-- [x] `tests/conversation/fallback.test.ts` — unit tests for `getFallbackAnswer()`: returns domain-appropriate text, multi-domain fallback
-- [x] `tests/conversation/prompts.test.ts` — unit tests for `buildInstructions()`: base prompt, card item pre-selection, free-form mode
-- [x] `tests/conversation/multi-hop.test.ts` — integration tests with seed data: "Should I walk to the clinic or drive?" (healthcare + transit), "Is the park safe for kids?" (environment + community)
-- [x] `tests/conversation/format.test.ts` — answer format assertions: no markdown, no hedging phrases, 1-3 sentences, entity traceability
+- [x] `src/lib/conversation/__tests__/engine.test.ts` — 9 tests: `handleQuestion()` with mock ai, `inferConfidence()` via handleQuestion (high/medium/low), fallback on error
+- [x] `src/lib/conversation/__tests__/tools.test.ts` — 34 tests: ward mapping, resolveWardId/resolveWardName, all 6 tool execute() functions with seeded DB
+- [x] `src/app/api/conversation/ask/__tests__/route.test.ts` — 12 tests: valid question, missing question, 500 char limit, invalid role, cardItemContext, 500 on exception
+- [x] `src/components/conversation/__tests__/ask-sheet.test.tsx` — 35 tests: AskSheet open/close/domain-badge, BottomBar, EmptyState, QuestionInput, ThinkingIndicator, ChatBubble (user/assistant/fallback/thinking)
+- [x] `src/lib/conversation/__tests__/fallback.test.ts` — 8 tests: domain-appropriate text, multi-domain fallback, answer shape validation
+- [x] `src/lib/conversation/__tests__/prompts.test.ts` — 14 tests: base prompt, card item pre-selection, free-form mode, keyword constraints
+- [x] `src/lib/conversation/__tests__/multi-hop.test.ts` — 12 tests: healthcare + transit cross-domain, environment + community cross-domain, all 6 tools succeed
+- [x] `src/lib/conversation/__tests__/format.test.ts` — 18 tests: no markdown, no hedging phrases, 1-3 sentences, entity traceability, schema validation
 
 ---
 
@@ -75,11 +75,11 @@ created: 2026-07-04
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 10s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 10s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** verified — 142 tests across 8 files, all green (2026-07-04)
