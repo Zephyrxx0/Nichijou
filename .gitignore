@@ -14,6 +14,8 @@ skills-lock.json
 # misc
 .DS_Store
 .ignore
+.fallow/
+
 # env files
 .env*
 
