@@ -234,6 +234,19 @@ export function runSeed(db: Database.Database): void {
         );
       }
     }
+
+    db.exec(`
+      INSERT INTO planner_aggregates (ward_id, domain, metric_name, avg_value, sample_count, computed_at)
+      SELECT ward_id, 'transit', 'avg_delay_minutes', AVG(delay_minutes), COUNT(*), datetime('now') FROM transit_observations GROUP BY ward_id
+      UNION ALL
+      SELECT ward_id, 'environment', 'avg_aqi', AVG(metric_value), COUNT(*), datetime('now') FROM environment_observations WHERE metric_type = 'AQI' GROUP BY ward_id
+      UNION ALL
+      SELECT ward_id, 'healthcare', 'avg_wait_minutes', AVG(wait_time_minutes), COUNT(*), datetime('now') FROM healthcare_observations GROUP BY ward_id
+      UNION ALL
+      SELECT ward_id, 'community', 'avg_participants', AVG(participant_count), COUNT(*), datetime('now') FROM community_observations GROUP BY ward_id
+      UNION ALL
+      SELECT ward_id, 'reports', 'avg_resolution_hours', AVG(resolution_hours), COUNT(*), datetime('now') FROM reports_observations GROUP BY ward_id
+    `);
   });
 
   seedAll();
