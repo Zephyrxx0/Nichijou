@@ -10,13 +10,7 @@ import { CHICAGO_WARDS, getWardLocation } from "@/db/data/chicago-wards";
 import { PlannerAggregate } from "@/db/types";
 import { Map as ShadcnMap, MapTileLayer as TileLayer, MapZoomControl } from "@/components/ui/map";
 
-const domainColors: Record<string, string> = {
-  transit: "var(--domain-transit)",
-  environment: "var(--domain-environment)",
-  healthcare: "var(--domain-healthcare)",
-  community: "var(--domain-community)",
-  reports: "var(--domain-reports)",
-};
+import { domainColors } from "@/lib/domain/tokens";
 
 interface PlannerMapProps {
   aggregates: PlannerAggregate[];

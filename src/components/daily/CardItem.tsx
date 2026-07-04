@@ -1,21 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { Domain, Confidence } from "./types";
-
-const domainColors: Record<Domain, string> = {
-  transit: "var(--domain-transit)",
-  environment: "var(--domain-environment)",
-  healthcare: "var(--domain-healthcare)",
-  community: "var(--domain-community)",
-  reports: "var(--domain-reports)",
-};
-
-const domainLabels: Record<Domain, string> = {
-  transit: "Transit",
-  environment: "Environment",
-  healthcare: "Healthcare",
-  community: "Community",
-  reports: "Report",
-};
+import { domainColors, domainLabels } from "@/lib/domain/tokens";
 
 interface CardItemProps {
   domain: Domain;

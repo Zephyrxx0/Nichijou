@@ -3,21 +3,7 @@
 import { cn } from '@/lib/utils';
 import type { BubbleProps } from './types';
 
-const domainColors: Record<string, string> = {
-  transit: "var(--domain-transit)",
-  environment: "var(--domain-environment)",
-  healthcare: "var(--domain-healthcare)",
-  community: "var(--domain-community)",
-  reports: "var(--domain-reports)",
-};
-
-const domainLabels: Record<string, string> = {
-  transit: "Transit",
-  environment: "Environment",
-  healthcare: "Healthcare",
-  community: "Community",
-  reports: "Reports",
-};
+import { domainColors, domainLabels } from "@/lib/domain/tokens";
 
 function formatTime(isoString: string) {
   const date = new Date(isoString);

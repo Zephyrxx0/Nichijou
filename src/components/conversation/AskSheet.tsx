@@ -1,27 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { SheetProps } from './types';
 
 // Use same domain labels and colors as CardItem
-const domainColors: Record<string, string> = {
-  transit: "var(--domain-transit)",
-  environment: "var(--domain-environment)",
-  healthcare: "var(--domain-healthcare)",
-  community: "var(--domain-community)",
-  reports: "var(--domain-reports)",
-};
-
-const domainLabels: Record<string, string> = {
-  transit: "Transit",
-  environment: "Environment",
-  healthcare: "Healthcare",
-  community: "Community",
-  reports: "Reports",
-};
+import { domainColors, domainLabels } from "@/lib/domain/tokens";
 
 export function AskSheet({ isOpen, onClose, children, cardItemDomain, onBeforeClose, footer }: SheetProps) {
   const scrollRef = useRef<HTMLDivElement>(null);

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { PlannerAggregate } from "@/db/types";
-import { domainColors } from "./WardPopup";
+import { domainColors } from "@/lib/domain/tokens";
 
 interface BottomDataStripProps {
   anomalyCounts: Array<{ward_id: number; domain: string; count: number}>;

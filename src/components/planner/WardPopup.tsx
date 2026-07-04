@@ -3,21 +3,7 @@
 import React from "react";
 import { CHICAGO_WARDS } from "@/db/data/chicago-wards";
 
-export const domainLabels: Record<string, string> = {
-  transit: "Transit",
-  environment: "Environment",
-  healthcare: "Healthcare",
-  community: "Community",
-  reports: "311 Reports",
-};
-
-export const domainColors: Record<string, string> = {
-  transit: "var(--domain-transit)",
-  environment: "var(--domain-environment)",
-  healthcare: "var(--domain-healthcare)",
-  community: "var(--domain-community)",
-  reports: "var(--domain-reports)",
-};
+import { domainColors, domainLabels } from "@/lib/domain/tokens";
 
 interface WardPopupProps {
   wardId: number;
