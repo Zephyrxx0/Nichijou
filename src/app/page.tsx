@@ -17,9 +17,9 @@ import type { ThreadMessage, ThinkingStatus } from "@/components/conversation/ty
 import type { CardItemContext, Answer } from "@/lib/conversation/types";
 
 import { useSearchParams } from "next/navigation";
-import { motion, AnimatePresence } from "motion/react";
 import dynamic from "next/dynamic";
 import { TabBar, type Tab } from "@/components/demo/TabBar";
+import { TabContainer } from "@/components/layout/TabContainer";
 import { StormTrigger } from "@/components/demo/StormTrigger";
 import { toast } from "sonner";
 
@@ -275,49 +275,38 @@ function CardPageInner() {
 
   return (
     <>
-      <div className="relative h-[100dvh] w-full overflow-hidden">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={activeTab}
-            initial={{ x: activeTab === "planner" ? "100%" : "-100%", opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: activeTab === "planner" ? "-100%" : "100%", opacity: 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 28, mass: 0.8 }}
-            className="absolute inset-0"
-          >
-            {activeTab === "card" ? (
-              <CardErrorBoundary>
-                <div className="relative mx-auto w-full max-w-[640px]">
-                  <div className="absolute top-5 right-4 sm:right-6 z-10 flex items-center gap-4">
-                    <StormTrigger onItemsUpdate={handleItemsUpdate} />
-                    <button
-                      onClick={() => setShowOnboarding(true)}
-                      className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[var(--muted)] transition-colors"
-                      title="Edit preferences"
-                      aria-label="Edit preferences"
-                    >
-                      <Settings className="size-4 text-[var(--ink-subtle)] hover:text-[var(--primary)] transition-colors" />
-                    </button>
-                  </div>
-                  <PullToRefresh onRefresh={handleRefresh} isRefreshing={isRefreshing}>
-                    <DailyCard 
-                      date={todayDate()} 
-                      greeting={morningGreeting()} 
-                      items={items} 
-                      onItemClick={handleCardItemTap}
-                    />
-                  </PullToRefresh>
-                </div>
-              </CardErrorBoundary>
-            ) : (
-              <PlannerView injectionTriggered={injectionTriggered} />
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </div>
+      <TabContainer
+        activeTab={activeTab}
+        cardTab={
+          <CardErrorBoundary>
+            <div className="relative mx-auto w-full max-w-[640px]">
+              <div className="absolute top-5 right-4 sm:right-6 z-10 flex items-center gap-4">
+                <StormTrigger onItemsUpdate={handleItemsUpdate} />
+                <button
+                  onClick={() => setShowOnboarding(true)}
+                  className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[var(--muted)] transition-colors"
+                  title="Edit preferences"
+                  aria-label="Edit preferences"
+                >
+                  <Settings className="size-4 text-[var(--ink-subtle)] hover:text-[var(--primary)] transition-colors" />
+                </button>
+              </div>
+              <PullToRefresh onRefresh={handleRefresh} isRefreshing={isRefreshing}>
+                <DailyCard 
+                  date={todayDate()} 
+                  greeting={morningGreeting()} 
+                  items={items} 
+                  onItemClick={handleCardItemTap}
+                />
+              </PullToRefresh>
+            </div>
+          </CardErrorBoundary>
+        }
+        plannerTab={<PlannerView injectionTriggered={injectionTriggered} />}
+      />
 
       <BottomBar
-        visible={pageState === "card" && activeTab === "card"}
+        visible={pageState === "card" && activeTab === "card" && !isSheetOpen}
         onOpen={handleFreeFormOpen}
       />
 
