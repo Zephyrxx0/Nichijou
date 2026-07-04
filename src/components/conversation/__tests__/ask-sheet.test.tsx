@@ -54,6 +54,9 @@ vi.mock("lucide-react", () => ({
     React.createElement("span", { className, "aria-hidden": "true" }, "✕"),
   ArrowUp: ({ className }: { className?: string }) =>
     React.createElement("span", { className }, "↑"),
+  HelpCircle: () => React.createElement("span", { "data-icon": "help-circle" }),
+  MessageSquareHeart: () => React.createElement("span", { "data-icon": "message-square-heart" }),
+  Shield: () => React.createElement("span", { "data-icon": "shield" }),
 }));
 
 // Mock daily/HourlyData

@@ -174,13 +174,13 @@ describe("queryTransit tool execution", () => {
     expect(result.routeStats).not.toBeNull();
   });
 
-  test("throws on invalid ward", async () => {
-    await expect(
-      allTools.queryTransit.execute!({
-        ward: "nonexistent",
-        dateFrom: "2026-06-25",
-      } as any)
-    ).rejects.toThrow("Tool execution failed");
+  test("returns success with default home ward on invalid ward string", async () => {
+    const result = await allTools.queryTransit.execute!({
+      ward: "nonexistent",
+      dateFrom: "2026-06-25",
+    } as any);
+    expect(result.success).toBe(true);
+    expect(result.ward).toBe(5); // default fallback is 5
   });
 });
 

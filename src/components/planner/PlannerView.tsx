@@ -90,7 +90,7 @@ export function PlannerView({ injectionTriggered }: { injectionTriggered?: boole
   return (
     <div className="relative h-full w-full overflow-hidden bg-[var(--background)]">
       <PlannerErrorBoundary>
-        <div className="absolute inset-0 pb-12">
+        <div className="absolute inset-0 pb-[128px]">
           <PlannerMap 
             aggregates={signals?.aggregates || []} 
             anomalyCounts={signals?.anomalyCounts || []} 

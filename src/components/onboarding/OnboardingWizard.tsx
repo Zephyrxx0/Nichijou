@@ -60,7 +60,7 @@ export function OnboardingWizard({ onComplete, initialData }: OnboardingWizardPr
       if (onComplete) {
         onComplete();
       } else {
-        window.location.href = "/";
+        window.location.href = "/dashboard";
       }
     } catch (error) {
       toast.error("Couldn't save preferences", {

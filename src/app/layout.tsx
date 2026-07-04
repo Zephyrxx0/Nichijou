@@ -18,8 +18,8 @@ const zenKaku = Zen_Kaku_Gothic_New({
 });
 
 export const metadata: Metadata = {
-  title: "DailyCity — Your morning, simplified.",
-  description: "A personal city copilot. One card, every morning.",
+  title: "Nichijou — Your quiet companion in the city.",
+  description: "A personal city copilot. One gentle card each morning, exactly what matters.",
 };
 
 export default function RootLayout({

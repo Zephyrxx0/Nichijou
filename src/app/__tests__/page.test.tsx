@@ -146,6 +146,14 @@ vi.mock("lucide-react", () => ({
   ScrollText: () => React.createElement("span", { "data-icon": "scroll-text" }),
   Zap: () => React.createElement("span", { "data-icon": "zap" }),
   Map: () => React.createElement("span", { "data-icon": "map" }),
+  RefreshCw: () => React.createElement("span", { "data-icon": "refresh-cw" }),
+  Sparkles: () => React.createElement("span", { "data-icon": "sparkles" }),
+  HelpCircle: () => React.createElement("span", { "data-icon": "help-circle" }),
+  MessageSquareHeart: () => React.createElement("span", { "data-icon": "message-square-heart" }),
+  Shield: () => React.createElement("span", { "data-icon": "shield" }),
+  ArrowRight: () => React.createElement("span", { "data-icon": "arrow-right" }),
+  ArrowUp: () => React.createElement("span", { "data-icon": "arrow-up" }),
+  History: () => React.createElement("span", { "data-icon": "history" }),
 }));
 
 // ── Setup ──────────────────────────────────────────────────────────
@@ -265,7 +273,7 @@ describe("CardPage — onboarding gate (CRD-01)", () => {
     );
 
     await act(async () => {
-      const { default: CardPage } = await import("../page");
+      const { default: CardPage } = await import("../dashboard/page");
       render(React.createElement(CardPage));
     });
 
@@ -278,7 +286,7 @@ describe("CardPage — onboarding gate (CRD-01)", () => {
     mockNoPreferences();
 
     await act(async () => {
-      const { default: CardPage } = await import("../page");
+      const { default: CardPage } = await import("../dashboard/page");
       render(React.createElement(CardPage));
     });
 
@@ -292,7 +300,7 @@ describe("CardPage — onboarding gate (CRD-01)", () => {
     mockPreferencesExist();
 
     await act(async () => {
-      const { default: CardPage } = await import("../page");
+      const { default: CardPage } = await import("../dashboard/page");
       render(React.createElement(CardPage));
     });
 
@@ -308,7 +316,7 @@ describe("CardPage — onboarding gate (CRD-01)", () => {
     mockPreferencesExist();
 
     await act(async () => {
-      const { default: CardPage } = await import("../page");
+      const { default: CardPage } = await import("../dashboard/page");
       render(React.createElement(CardPage));
     });
 
@@ -346,7 +354,7 @@ describe("CardPage — onboarding gate (CRD-01)", () => {
     });
 
     await act(async () => {
-      const { default: CardPage } = await import("../page");
+      const { default: CardPage } = await import("../dashboard/page");
       render(React.createElement(CardPage));
     });
 
@@ -361,7 +369,7 @@ describe("CardPage — onboarding gate (CRD-01)", () => {
     mockPreferencesExist();
 
     await act(async () => {
-      const { default: CardPage } = await import("../page");
+      const { default: CardPage } = await import("../dashboard/page");
       render(React.createElement(CardPage));
     });
 

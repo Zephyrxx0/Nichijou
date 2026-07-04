@@ -11,6 +11,8 @@ describe("cardItemSchema", () => {
       insight: "Traffic is heavy today",
       confidence: "high",
       time: "2026-07-04T08:00:00Z",
+      imageUrl: "https://images.unsplash.com/photo-123?w=600&q=80",
+      details: ["Detail 1", "Detail 2"],
     };
     expect(() => cardItemSchema.parse(validItem)).not.toThrow();
   });
@@ -38,6 +40,8 @@ describe("cardOutputSchema", () => {
     insight: "Traffic is heavy today",
     confidence: "high",
     time: "2026-07-04T08:00:00Z",
+    imageUrl: "https://images.unsplash.com/photo-123?w=600&q=80",
+    details: ["Detail 1", "Detail 2"],
   };
 
   it("accepts an object with 3 items", () => {

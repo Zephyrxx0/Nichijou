@@ -20,15 +20,15 @@ describe("TabBar", () => {
   it("renders 'My Card' and 'City Pulse' tabs", () => {
     render(React.createElement(TabBar, { active: "card", onChange: vi.fn() }));
 
-    expect(screen.getByText("My Card")).toBeDefined();
-    expect(screen.getByText("City Pulse")).toBeDefined();
+    expect(screen.getByText("Cards")).toBeDefined();
+    expect(screen.getByText("Pulse")).toBeDefined();
   });
 
   it("'My Card' is aria-selected when active is 'card'", () => {
     render(React.createElement(TabBar, { active: "card", onChange: vi.fn() }));
 
-    const myCardTab = screen.getByText("My Card").closest('[role="tab"]');
-    const cityPulseTab = screen.getByText("City Pulse").closest('[role="tab"]');
+    const myCardTab = screen.getByText("Cards").closest('[role="tab"]');
+    const cityPulseTab = screen.getByText("Pulse").closest('[role="tab"]');
 
     expect(myCardTab!.getAttribute("aria-selected")).toBe("true");
     expect(cityPulseTab!.getAttribute("aria-selected")).toBe("false");
@@ -37,8 +37,8 @@ describe("TabBar", () => {
   it("'City Pulse' is aria-selected when active is 'planner'", () => {
     render(React.createElement(TabBar, { active: "planner", onChange: vi.fn() }));
 
-    const myCardTab = screen.getByText("My Card").closest('[role="tab"]');
-    const cityPulseTab = screen.getByText("City Pulse").closest('[role="tab"]');
+    const myCardTab = screen.getByText("Cards").closest('[role="tab"]');
+    const cityPulseTab = screen.getByText("Pulse").closest('[role="tab"]');
 
     expect(myCardTab!.getAttribute("aria-selected")).toBe("false");
     expect(cityPulseTab!.getAttribute("aria-selected")).toBe("true");
@@ -57,14 +57,14 @@ describe("TabBar", () => {
     render(React.createElement(TabBar, { active: "card", onChange: vi.fn() }));
 
     const tabs = screen.getAllByRole("tab");
-    expect(tabs).toHaveLength(2);
+    expect(tabs).toHaveLength(4);
   });
 
   it("clicking 'City Pulse' fires onChange with 'planner'", () => {
     const onChange = vi.fn();
     render(React.createElement(TabBar, { active: "card", onChange }));
 
-    const cityPulseTab = screen.getByText("City Pulse").closest("button")!;
+    const cityPulseTab = screen.getByText("Pulse").closest("button")!;
     fireEvent.click(cityPulseTab);
 
     expect(onChange).toHaveBeenCalledTimes(1);
@@ -75,7 +75,7 @@ describe("TabBar", () => {
     const onChange = vi.fn();
     render(React.createElement(TabBar, { active: "planner", onChange }));
 
-    const myCardTab = screen.getByText("My Card").closest("button")!;
+    const myCardTab = screen.getByText("Cards").closest("button")!;
     fireEvent.click(myCardTab);
 
     expect(onChange).toHaveBeenCalledTimes(1);
@@ -99,16 +99,16 @@ describe("TabBar", () => {
 
     const tablist = container.querySelector('[role="tablist"]')!;
     expect(tablist.className).toContain("z-[var(--z-tab-bar)]");
-    expect(tablist.className).toContain("h-14"); // 56px
+    expect(tablist.className).toContain("h-[80px]"); // 80px
 
-    const activeTab = screen.getByText("My Card").closest('[role="tab"]')!;
-    expect(activeTab.className).toContain("text-[var(--primary)]");
+    const activeTab = screen.getByText("Cards").closest('[role="tab"]')!;
+    expect(activeTab.className).toContain("text-[var(--foreground)]");
   });
 
   it("inactive tab uses var(--ink-muted)", () => {
     render(React.createElement(TabBar, { active: "card", onChange: vi.fn() }));
 
-    const inactiveTab = screen.getByText("City Pulse").closest('[role="tab"]')!;
+    const inactiveTab = screen.getByText("Pulse").closest('[role="tab"]')!;
     expect(inactiveTab.className).toContain("text-[var(--ink-muted)]");
   });
 });

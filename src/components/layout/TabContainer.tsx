@@ -7,15 +7,16 @@ interface TabContainerProps {
   cardTab: React.ReactNode;
   historyTab: React.ReactNode;
   plannerTab: React.ReactNode;
+  helpTab: React.ReactNode;
 }
 
-const TAB_ORDER: Tab[] = ["card", "history", "planner"];
+const TAB_ORDER: Tab[] = ["card", "history", "planner", "help"];
 
 function tabOffset(tab: Tab): number {
   return TAB_ORDER.indexOf(tab);
 }
 
-export function TabContainer({ activeTab, cardTab, historyTab, plannerTab }: TabContainerProps) {
+export function TabContainer({ activeTab, cardTab, historyTab, plannerTab, helpTab }: TabContainerProps) {
   const current = tabOffset(activeTab);
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden">
@@ -38,7 +39,9 @@ export function TabContainer({ activeTab, cardTab, historyTab, plannerTab }: Tab
             ? cardTab
             : activeTab === "history"
               ? historyTab
-              : plannerTab}
+              : activeTab === "planner"
+                ? plannerTab
+                : helpTab}
         </motion.div>
       </AnimatePresence>
     </div>

@@ -116,7 +116,7 @@ describe("BottomDataStrip", () => {
 
     const strip = container.firstChild as HTMLElement;
     expect(strip.className).toContain("absolute");
-    expect(strip.className).toContain("bottom-0");
+    expect(strip.className).toContain("bottom-[80px]");
     expect(strip.className).toContain("h-12"); // 48px
     expect(strip.className).toContain("z-30");
     expect(strip.className).toContain("bg-[var(--surface-raised)]/90");

@@ -39,16 +39,20 @@ describe("runEngine integration", () => {
       summary: "Bus delay",
       insight: "Delayed due to weather",
       confidence: "high",
-      time: "2026-07-04T08:00:00Z"
+      time: "2026-07-04T08:00:00Z",
+      imageUrl: "https://images.unsplash.com/photo-mock",
+      details: ["Detail 1"]
     },
     {
       domain: "environment",
       icon: "🍃",
       title: "Poor air quality today",
       summary: "AQI spike",
-      insight: "AQI is very high",
+      insight: "Mock insight",
       confidence: "high",
-      time: "2026-07-04T08:00:00Z"
+      time: "2026-07-04T08:00:00Z",
+      imageUrl: "https://images.unsplash.com/photo-mock",
+      details: ["Detail 1"]
     },
     {
       domain: "community",
@@ -57,7 +61,9 @@ describe("runEngine integration", () => {
       summary: "Workshop",
       insight: "Normal activity",
       confidence: "medium",
-      time: "2026-07-04T08:00:00Z"
+      time: "2026-07-04T08:00:00Z",
+      imageUrl: "https://images.unsplash.com/photo-mock",
+      details: ["Detail 1"]
     },
     {
       domain: "reports",
@@ -66,7 +72,9 @@ describe("runEngine integration", () => {
       summary: "Noise report",
       insight: "Normal activity",
       confidence: "medium",
-      time: "2026-07-04T08:00:00Z"
+      time: "2026-07-04T08:00:00Z",
+      imageUrl: "https://images.unsplash.com/photo-mock",
+      details: ["Detail 1"]
     }
   ];
 
