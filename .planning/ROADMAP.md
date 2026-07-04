@@ -115,8 +115,13 @@ Plans:
   3. After storm injection, the Planner View shows a visible signal spike in the affected wards — pulse intensity changes within 2 seconds
   4. The full demo walkthrough runs without page reload: morning card → tap-to-ask → free-form ask → storm injection → card re-rank → planner zoom-out
 
-**Plans**: TBD
+**Plans**: 3 plans
 **UI hint**: yes
+Plans:
+
+- [ ] 05-01-PLAN.md — Foundation: map dependencies, ward centroids, planner_aggregates seeding, planner queries, GET /api/planner/signals, CSS tokens (DMO-03 data layer)
+- [ ] 05-02-PLAN.md — Planner View: PlannerErrorBoundary, PlannerMap with leaflet.heat, WardPopup, BottomDataStrip, SignalRipple, PlannerView container, /planner page (DMO-03, DMO-04)
+- [ ] 05-03-PLAN.md — Demo Integration: TabBar, StormTrigger, CardPage modifications (demo mode, slide transitions, tab navigation), BottomBar adjustment (DMO-01, DMO-02, DMO-05)
 
 ## Progress
 
@@ -129,4 +134,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2. Intelligence Engine | 3/3 | Complete   | 2026-07-03 |
 | 3. Onboarding + Daily Card | 3/3 | Complete   | 2026-07-03 |
 | 4. Ask DailyCity | 0/- | Not started | - |
-| 5. Demo Flow | 0/- | Not started | - |
+| 5. Demo Flow | 0/3 | Planned | - |
