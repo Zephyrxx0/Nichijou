@@ -95,9 +95,13 @@ Plans:
   3. At least 2-3 demo-ready questions require multi-hop reasoning across 2+ domains (e.g. "Should I walk to the clinic or drive?") and produce correct, cross-domain answers
   4. Tool calls validate parameters and return helpful errors the LLM can retry with — the conversation never enters an infinite loop (agent steps capped at 5)
 
-**Plans**: TBD
+**Plans**: 2 plans (3 waves)
 **Research phase**: yes
 **UI hint**: yes
+Plans:
+
+- [ ] 04-01-PLAN.md — Schema (conversation_threads), ward mapping, fallback answers, system prompts, 6 domain tools, conversation engine (handleQuestion), POST /api/conversation/ask
+- [ ] 04-02-PLAN.md — AskSheet with Motion animation, BottomBar, ChatBubble, ThinkingIndicator, QuestionInput, EmptyState, CardPage integration
 
 ### Phase 5: Demo Flow
 
