@@ -29,3 +29,5 @@ next-env.d.ts
 
 # database (local only, recreated on startup)
 dailycity.db
+dailycity.db-shm
+dailycity.db-wal
