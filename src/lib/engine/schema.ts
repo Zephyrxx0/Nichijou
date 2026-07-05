@@ -15,5 +15,3 @@ export const cardItemSchema = z.object({
 export const cardOutputSchema = z.object({
   items: z.array(cardItemSchema).min(3).max(5).describe("A set of 3-5 decision-phrased card items"),
 });
-
-export type CardOutput = z.infer<typeof cardOutputSchema>;

@@ -1,4 +1,4 @@
-export type { Answer, CardItemContext } from '@/lib/conversation/types';
+
 import type { Domain, Confidence } from '@/components/daily/types';
 import type { ReactNode } from 'react';
 

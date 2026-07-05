@@ -60,29 +60,12 @@ export interface ReportsObservation {
   description: string | null;
 }
 
-export type ObservationRow =
-  | TransitObservation
-  | EnvironmentObservation
-  | HealthcareObservation
-  | CommunityObservation
-  | ReportsObservation;
-
 export interface UserPreferencesRow {
   home_ward: string;
   commute_corridor: string | null;
   household_signals: string;
   domain_interests: string;
   created_at: string;
-}
-
-export interface AnomalyRecord {
-  id: number;
-  domain: Domain;
-  anomaly_type: string;
-  description: string;
-  detected_at: string;
-  z_score: number | null;
-  severity: string;
 }
 
 export interface CardRecord {
@@ -104,13 +87,3 @@ export interface PlannerAggregate {
   computed_at: string;
 }
 
-export interface ConversationThreadRow {
-  id: string;
-  created_at: string;
-  updated_at: string;
-  messages_json: string;
-  last_question: string | null;
-  last_answer: string | null;
-  card_domain: string | null;
-  card_insight: string | null;
-}

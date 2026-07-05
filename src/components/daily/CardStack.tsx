@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import { domainColors, domainLabels } from "@/lib/domain/tokens";
 import { pickDomainImage } from "@/lib/domain/images";
+import Image from "next/image";
 import { ImageOff, RefreshCw } from "lucide-react";
 import type { CardItemData, Confidence, Domain } from "./types";
 
@@ -28,7 +29,7 @@ interface ExitingCard {
 
 export function CardStack({ items, resetKey }: CardStackProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [exitingCards, setExitingCards] = useState<ExitingCard[]>([]);
+  const [swipeDirection, setSwipeDirection] = useState(1);
 
   const handleDragEnd = useCallback(
     (
@@ -39,22 +40,11 @@ export function CardStack({ items, resetKey }: CardStackProps) {
       const vx = info.velocity.x;
       if (Math.abs(x) > SWIPE_THRESHOLD || Math.abs(vx) > 550) {
         const direction = x > 0 || vx > 0 ? 1 : -1;
-        const exitingCard: ExitingCard = {
-          item: items[currentIndex],
-          direction,
-          id: crypto.randomUUID(),
-        };
-        setExitingCards((prev) => [...prev, exitingCard]);
+        setSwipeDirection(direction);
         setCurrentIndex((prev) => prev + 1);
-        window.setTimeout(
-          () => {
-            setExitingCards((prev) => prev.filter((c) => c.id !== exitingCard.id));
-          },
-          380
-        );
       }
     },
-    [items, currentIndex]
+    []
   );
 
   if (items.length === 0) return null;
@@ -85,55 +75,46 @@ export function CardStack({ items, resetKey }: CardStackProps) {
       })}
 
       {/* Top swipeable card */}
-      {visibleCards[0] && (
-        <motion.div
-          key={`${resetKey ?? ""}-${visibleCards[0].id}`}
-          className="absolute z-30 w-[92%] max-w-[400px] cursor-grab select-none active:cursor-grabbing"
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.85}
-          onDragEnd={handleDragEnd}
-          initial={{
-            scale: 1 - STACK_SCALE_STEP,
-            opacity: 1 - STACK_OPACITY_STEP,
-            y: STACK_OFFSET,
-            rotate: BEHIND_ROTATIONS[1],
-          }}
-          animate={{
-            scale: 1,
-            opacity: 1,
-            y: 0,
-            rotate: 0,
-          }}
-          transition={{
-            type: "spring" as const,
-            stiffness: 360,
-            damping: 28,
-            mass: 0.8,
-          }}
-        >
-          <StackCard item={visibleCards[0]} />
-        </motion.div>
-      )}
-
-      {/* Exiting cards fly away */}
-      <AnimatePresence>
-        {exitingCards.map((exit) => (
+      <AnimatePresence custom={swipeDirection}>
+        {visibleCards[0] && (
           <motion.div
-            key={exit.id}
-            className="absolute z-40 w-[92%] max-w-[400px] pointer-events-none"
-            initial={{ x: 0, rotate: 0, opacity: 1, scale: 1 }}
+            key={`${resetKey ?? ""}-${visibleCards[0].id}`}
+            className="absolute z-30 w-[92%] max-w-[400px] cursor-grab select-none active:cursor-grabbing"
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.85}
+            onDragEnd={handleDragEnd}
+            initial={{
+              scale: 1 - STACK_SCALE_STEP,
+              opacity: 1 - STACK_OPACITY_STEP,
+              y: STACK_OFFSET,
+              rotate: BEHIND_ROTATIONS[1],
+            }}
             animate={{
-              x: exit.direction * 700,
-              rotate: exit.direction * 32,
+              scale: 1,
+              opacity: 1,
+              y: 0,
+              rotate: 0,
+              x: 0,
+            }}
+            exit={(dir) => ({
+              x: dir * 700,
               opacity: 0,
               scale: 0.9,
+              rotate: dir * 32,
+              transition: { duration: 0.36, ease: [0.32, 0.72, 0, 1] }
+            })}
+            transition={{
+              type: "spring" as const,
+              stiffness: 360,
+              damping: 28,
+              mass: 0.8,
             }}
-            transition={{ duration: 0.36, ease: [0.32, 0.72, 0, 1] }}
+            style={{ touchAction: "pan-y" }}
           >
-            <StackCard item={exit.item} />
+            <StackCard item={visibleCards[0]} />
           </motion.div>
-        ))}
+        )}
       </AnimatePresence>
 
       {/* All done */}
@@ -161,12 +142,17 @@ export function CardStack({ items, resetKey }: CardStackProps) {
 /* ------------------------------------------------------------------ */
 
 function StackCard({ item }: { item: CardItemData }) {
+  const fallbackSrc = pickDomainImage(item.domain as Domain, item.id || item.title);
+  const [imgSrc, setImgSrc] = useState(item.imageUrl || fallbackSrc);
   const [imageError, setImageError] = useState(false);
-  const [retryKey, setRetryKey] = useState(0);
 
-  const imageUrl =
-    item.imageUrl ||
-    pickDomainImage(item.domain as Domain, item.id || item.title);
+  const handleError = () => {
+    if (imgSrc !== fallbackSrc) {
+      setImgSrc(fallbackSrc);
+    } else {
+      setImageError(true);
+    }
+  };
 
   return (
     <div
@@ -177,16 +163,16 @@ function StackCard({ item }: { item: CardItemData }) {
     >
       {/* Hero image */}
       <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-[var(--surface-raised)]">
-        {imageUrl && !imageError ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={retryKey}
-            src={imageUrl}
+        {!imageError ? (
+          <Image
+            src={imgSrc}
             alt={item.title}
-            className="h-full w-full object-cover transition-opacity duration-300"
-            loading="lazy"
+            fill
+            sizes="(max-width: 768px) 100vw, 400px"
+            priority={true}
+            className="object-cover transition-opacity duration-300"
             draggable={false}
-            onError={() => setImageError(true)}
+            onError={handleError}
           />
         ) : (
           <div
@@ -208,20 +194,6 @@ function StackCard({ item }: { item: CardItemData }) {
               <div className="rounded-full bg-black/20 p-2 backdrop-blur-md">
                 <ImageOff className="h-4 w-4 text-white/90" strokeWidth={2.5} />
               </div>
-              
-              {imageError && (
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setImageError(false);
-                    setRetryKey((k) => k + 1);
-                  }}
-                  className="mt-1 flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[0.65rem] font-bold tracking-wide text-white shadow-sm backdrop-blur-md transition-all hover:bg-white/30 active:scale-95"
-                >
-                  <RefreshCw className="h-3 w-3" strokeWidth={2.5} />
-                  RETRY
-                </button>
-              )}
             </div>
           </div>
         )}
@@ -337,4 +309,34 @@ function formatTime(raw: string): string {
   } catch {
     return raw;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* StackCardSkeleton                                                  */
+/* ------------------------------------------------------------------ */
+export function StackCardSkeleton() {
+  return (
+    <div
+      className={cn(
+        "relative flex h-[540px] w-full max-w-[400px] mx-auto flex-col overflow-hidden rounded-[var(--radius)] bg-[var(--surface-raised)]",
+        "shadow-[0_8px_30px_rgb(0,0,0,0.08),0_4px_10px_rgb(0,0,0,0.04)]"
+      )}
+    >
+      <div className="relative aspect-square w-full shrink-0 bg-[var(--muted)] animate-pulse" />
+      <div className="flex flex-1 flex-col gap-4 px-5 py-4 pb-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex-1 space-y-2">
+            <div className="h-5 w-3/4 rounded-md bg-[var(--muted)] animate-pulse" />
+            <div className="h-4 w-1/2 rounded-md bg-[var(--muted)] animate-pulse" />
+          </div>
+          <div className="h-5 w-12 rounded-full bg-[var(--muted)] animate-pulse" />
+        </div>
+        <div className="mt-4 space-y-3">
+          <div className="h-4 w-full rounded-md bg-[var(--muted)] animate-pulse" />
+          <div className="h-4 w-5/6 rounded-md bg-[var(--muted)] animate-pulse" />
+        </div>
+        <div className="mt-auto h-24 w-full rounded-[calc(var(--radius)*0.6)] bg-[var(--muted)]/50 animate-pulse" />
+      </div>
+    </div>
+  );
 }

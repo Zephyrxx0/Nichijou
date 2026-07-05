@@ -10,7 +10,7 @@ interface PullToRefreshProps {
   isRefreshing: boolean;
 }
 
-export function PullToRefresh({ children, onRefresh, isRefreshing }: PullToRefreshProps) {
+function PullToRefresh({ children, onRefresh, isRefreshing }: PullToRefreshProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 

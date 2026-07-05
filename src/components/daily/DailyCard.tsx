@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { CardStack } from "./CardStack";
+import { CardStack, StackCardSkeleton } from "./CardStack";
 import { CardItemSkeleton } from "./CardItem";
 import type { DailyCardProps } from "./types";
 
@@ -54,10 +54,8 @@ export function DailyCard({
       )}
 
       {isLoading ? (
-        <div className="flex flex-col gap-5 relative">
-          <div style={{ animationDelay: "0ms" }} className="animate-card-enter"><CardItemSkeleton /></div>
-          <div style={{ animationDelay: "80ms" }} className="animate-card-enter"><CardItemSkeleton /></div>
-          <div style={{ animationDelay: "160ms" }} className="animate-card-enter"><CardItemSkeleton /></div>
+        <div className="flex flex-col gap-5 relative animate-card-enter">
+          <StackCardSkeleton />
         </div>
       ) : items.length === 0 ? (
         <EmptyState />

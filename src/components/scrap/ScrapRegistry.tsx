@@ -24,7 +24,7 @@ export function getScrapEntries(): ScrapEntry[] {
   return scrapEntries;
 }
 
-export function registerScrapEntry(entry: ScrapEntry): void {
+function registerScrapEntry(entry: ScrapEntry): void {
   const exists = scrapEntries.find((e) => e.name === entry.name);
   if (exists) {
     Object.assign(exists, entry);

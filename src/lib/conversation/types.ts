@@ -22,4 +22,3 @@ export const answerSchema = z.object({
 
 export type Answer = z.infer<typeof answerSchema>;
 
-export type { ConversationThreadRow };

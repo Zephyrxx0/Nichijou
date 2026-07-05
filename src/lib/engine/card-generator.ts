@@ -64,7 +64,7 @@ export async function generateCardItems(context: DomainContext[], anomalies: Ran
             throw new Error("No items generated");
         }
 
-        return output.items.map((item: any) => {
+        return output.items.slice(0, 5).map((item: any) => {
           const id = crypto.randomUUID();
           const imageUrl = (typeof item.imageUrl === "string" && item.imageUrl.startsWith("http"))
             ? item.imageUrl
