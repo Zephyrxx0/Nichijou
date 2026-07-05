@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Domain } from '@/components/daily/types';
-import type { ConversationThreadRow } from '@/db/types';
+
 
 export interface CardItemContext {
   domain: Domain;
