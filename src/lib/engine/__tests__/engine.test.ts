@@ -23,11 +23,15 @@ beforeAll(() => {
   createSchema(db);
   runSeed(db);
   vi.spyOn(dbModule, "getDB").mockReturnValue(db);
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+    json: vi.fn().mockResolvedValue({})
+  }));
 });
 
 afterAll(() => {
   db.close();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe("runEngine integration", () => {

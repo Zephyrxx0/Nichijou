@@ -14,63 +14,85 @@ import { domainColors } from "@/lib/domain/tokens";
 
 interface PlannerMapProps {
   aggregates: PlannerAggregate[];
-  anomalyCounts: Array<{ward_id: number; domain: string; count: number; max_severity: string}>;
+  points: Array<{lat: number; lng: number; wardId: number; type: string; value?: number}>;
+  showCrime?: boolean;
+  showAQI?: boolean;
+  show311?: boolean;
   onWardTap?: (wardId: number, latlng: L.LatLng, map: L.Map) => void;
 }
 
-function HeatmapOverlay({ aggregates, anomalyCounts }: {
-  aggregates: PlannerAggregate[];
-  anomalyCounts: Array<{ward_id: number; domain: string; count: number; max_severity: string}>;
+function LiveSignalsLayers({ 
+  points, showCrime = true, showAQI = true, show311 = true 
+}: { 
+  points: PlannerMapProps['points'], showCrime?: boolean, showAQI?: boolean, show311?: boolean 
 }) {
   const map = useMap();
-  const heatLayerRef = useRef<L.Layer | null>(null);
+  const layersRef = useRef<{
+    crimeHeat?: L.Layer;
+    aqiHeat?: L.Layer;
+    markers?: L.LayerGroup;
+  }>({});
 
   useEffect(() => {
-    if (heatLayerRef.current) {
-      map.removeLayer(heatLayerRef.current);
-    }
+    // Clean up old layers
+    if (layersRef.current.crimeHeat) map.removeLayer(layersRef.current.crimeHeat);
+    if (layersRef.current.aqiHeat) map.removeLayer(layersRef.current.aqiHeat);
+    if (layersRef.current.markers) map.removeLayer(layersRef.current.markers);
 
-    const points: [number, number, number][] = [];
-    
-    // Group aggregates by ward to compute a combined intensity
-    const intensityByWard = new Map<number, number>();
-    
-    aggregates.forEach(agg => {
-      let intensity = agg.avg_value / 100; // rough normalization
-      intensityByWard.set(agg.ward_id, (intensityByWard.get(agg.ward_id) || 0) + intensity);
-    });
+    const crimePoints: [number, number, number][] = [];
+    const aqiPoints: [number, number, number][] = [];
+    const markers = L.layerGroup();
 
-    // Boost anomalies
-    anomalyCounts.forEach(ac => {
-      let current = intensityByWard.get(ac.ward_id) || 0;
-      intensityByWard.set(ac.ward_id, current + 0.5); // Boost
-    });
-
-    intensityByWard.forEach((intensity: number, ward_id: number) => {
-      const loc = getWardLocation(ward_id);
-      if (loc) {
-        // cap at 1.0
-        const finalIntensity = Math.min(1.0, intensity);
-        points.push([loc.lat, loc.lng, finalIntensity]);
+    points.forEach(p => {
+      if (p.type === 'crime' && showCrime) {
+        crimePoints.push([p.lat, p.lng, 0.8]); // High intensity for crime
+      } else if (p.type === 'aqi' && showAQI) {
+        // Normalize AQI (e.g. 0-100 to 0-1)
+        const intensity = Math.min((p.value || 0) / 100, 1.0);
+        aqiPoints.push([p.lat, p.lng, intensity]);
+      } else if (p.type === '311' && show311) {
+        const marker = L.circleMarker([p.lat, p.lng], {
+          radius: 4,
+          color: 'var(--state-warning)',
+          fillColor: 'var(--state-warning)',
+          fillOpacity: 0.6,
+          weight: 1
+        });
+        marker.addTo(markers);
       }
     });
 
-    if (points.length > 0) {
-      heatLayerRef.current = (L as any).heatLayer(points, {
-        radius: 25,
+    // Render Crime Heatmap (Red)
+    if (crimePoints.length > 0) {
+      layersRef.current.crimeHeat = (L as any).heatLayer(crimePoints, {
+        radius: 20,
         blur: 15,
         maxZoom: 18,
-        minOpacity: 0.15,
-        max: 1.0
+        minOpacity: 0.3,
+        gradient: { 0.4: 'blue', 0.6: 'cyan', 0.7: 'lime', 0.8: 'yellow', 1.0: 'red' }
       }).addTo(map);
     }
 
+    // Render AQI Heatmap (Green/Yellow)
+    if (aqiPoints.length > 0) {
+      layersRef.current.aqiHeat = (L as any).heatLayer(aqiPoints, {
+        radius: 60,
+        blur: 40,
+        maxZoom: 14,
+        minOpacity: 0.2,
+        gradient: { 0.2: 'green', 0.5: 'yellow', 0.8: 'orange', 1.0: 'red' }
+      }).addTo(map);
+    }
+
+    // Render 311 Markers
+    layersRef.current.markers = markers.addTo(map);
+
     return () => {
-      if (heatLayerRef.current) {
-        map.removeLayer(heatLayerRef.current);
-      }
+      if (layersRef.current.crimeHeat) map.removeLayer(layersRef.current.crimeHeat);
+      if (layersRef.current.aqiHeat) map.removeLayer(layersRef.current.aqiHeat);
+      if (layersRef.current.markers) map.removeLayer(layersRef.current.markers);
     };
-  }, [map, aggregates, anomalyCounts]);
+  }, [map, points, showCrime, showAQI, show311]);
 
   return null;
 }
@@ -111,7 +133,7 @@ function TapHandler({ onWardTap }: { onWardTap?: (wardId: number, latlng: L.LatL
   return null;
 }
 
-export function PlannerMap({ aggregates, anomalyCounts, onWardTap }: PlannerMapProps) {
+export function PlannerMap({ aggregates, points, showCrime, showAQI, show311, onWardTap }: PlannerMapProps) {
   return (
     <ShadcnMap center={[41.8781, -87.6298]} zoom={12} className="h-full w-full">
       <TileLayer
@@ -119,7 +141,7 @@ export function PlannerMap({ aggregates, anomalyCounts, onWardTap }: PlannerMapP
         attribution="&copy; OpenStreetMap contributors &copy; CARTO"
       />
       <MapZoomControl position="bottom-20 right-4" />
-      <HeatmapOverlay aggregates={aggregates} anomalyCounts={anomalyCounts} />
+      <LiveSignalsLayers points={points} showCrime={showCrime} showAQI={showAQI} show311={show311} />
       <TapHandler onWardTap={onWardTap} />
     </ShadcnMap>
   );

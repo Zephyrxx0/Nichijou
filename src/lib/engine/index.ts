@@ -23,8 +23,8 @@ export async function runEngine(options: EngineOptions = {}): Promise<CardItemDa
   }
 
   try {
-    const domainData = queryAllDomains(db);
-    const anomalies = detectAndRankAnomalies(db);
+    const domainData = await queryAllDomains(db);
+    const anomalies = detectAndRankAnomalies(domainData);
     
     const items = await generateCardItems(domainData, anomalies);
     

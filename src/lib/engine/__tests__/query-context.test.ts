@@ -1,24 +1,19 @@
-import { describe, expect, test, beforeAll, afterAll } from "vitest";
-import Database from "better-sqlite3";
-import { createSchema } from "@/db/schema";
-import { runSeed } from "@/db/seed";
+import { describe, expect, test, vi, beforeAll, afterAll } from "vitest";
 import { queryAllDomains } from "../query-context";
 
 describe("query-context", () => {
-  let db: Database.Database;
-
   beforeAll(() => {
-    db = new Database(":memory:");
-    createSchema(db);
-    runSeed(db);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      json: vi.fn().mockResolvedValue({})
+    }));
   });
 
   afterAll(() => {
-    db.close();
+    vi.unstubAllGlobals();
   });
 
-  test("queryAllDomains returns array of length 5 covering all domains", () => {
-    const results = queryAllDomains(db);
+  test("queryAllDomains returns array of length 5 covering all domains", async () => {
+    const results = await queryAllDomains();
     expect(results).toHaveLength(5);
     
     const domains = results.map(r => r.domain).sort();

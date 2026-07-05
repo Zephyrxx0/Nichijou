@@ -13,7 +13,7 @@ import L from "leaflet";
 
 interface PlannerSignals {
   aggregates: PlannerAggregate[];
-  anomalyCounts: Array<{ward_id: number; domain: string; count: number; max_severity: string}>;
+  points: Array<{lat: number; lng: number; wardId: number; type: string; value?: number}>;
   computedAt: string;
 }
 
@@ -21,13 +21,19 @@ export function PlannerView({ injectionTriggered }: { injectionTriggered?: boole
   const [viewState, setViewState] = useState<"loading" | "ready" | "error">("loading");
   const [signals, setSignals] = useState<PlannerSignals | null>(null);
   const [selectedWardId, setSelectedWardId] = useState<number | null>(null);
+  
+  // Layer Toggles
+  const [showCrime, setShowCrime] = useState(true);
+  const [showAQI, setShowAQI] = useState(true);
+  const [show311, setShow311] = useState(true);
+
   const pollCountRef = useRef(0);
   const wasEverReady = useRef(false);
 
   const fetchSignals = useCallback(async () => {
     try {
-      const res = await fetch('/api/planner/signals');
-      if (!res.ok) throw new Error("Failed to load signals");
+      const res = await fetch('/api/planner/live-signals');
+      if (!res.ok) throw new Error("Failed to load live signals");
       const data = await res.json();
       setSignals(data);
       setViewState("ready");
@@ -68,8 +74,7 @@ export function PlannerView({ injectionTriggered }: { injectionTriggered?: boole
   selectedWardAggs.forEach(a => {
     selectedWardBreakdown[a.domain] = Math.round(a.avg_value);
   });
-  const selectedWardAnomalies = selectedWardId ? signals?.anomalyCounts.filter(a => a.ward_id === selectedWardId) || [] : [];
-  const topAnomaly = selectedWardAnomalies.length > 0 ? `${selectedWardAnomalies[0].domain} anomaly (${selectedWardAnomalies[0].max_severity})` : undefined;
+  const topAnomaly = undefined;
 
   if (viewState === "loading") {
     return (
@@ -93,7 +98,10 @@ export function PlannerView({ injectionTriggered }: { injectionTriggered?: boole
         <div className="absolute inset-0 pb-[128px]">
           <PlannerMap 
             aggregates={signals?.aggregates || []} 
-            anomalyCounts={signals?.anomalyCounts || []} 
+            points={signals?.points || []} 
+            showCrime={showCrime}
+            showAQI={showAQI}
+            show311={show311}
             onWardTap={handleWardTap}
           />
         </div>
@@ -117,8 +125,9 @@ export function PlannerView({ injectionTriggered }: { injectionTriggered?: boole
         </div>
 
         <BottomDataStrip 
-          anomalyCounts={signals?.anomalyCounts || []} 
+          anomalyCounts={[]} 
           aggregates={signals?.aggregates || null} 
+          toggles={{ showCrime, setShowCrime, showAQI, setShowAQI, show311, setShow311 }}
         />
         
         {/* Floating Overlay Card instead of Leaflet Popup */}

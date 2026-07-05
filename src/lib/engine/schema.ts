@@ -8,7 +8,7 @@ export const cardItemSchema = z.object({
   insight: z.string().describe("2-3 sentence explanation with reasoning"),
   confidence: z.enum(["high", "medium", "low"]).describe("Confidence level of the insight"),
   time: z.string().describe("ISO 8601 timestamp of the underlying observation"),
-  imageUrl: z.string().describe("A relevant Unsplash image URL in the format https://images.unsplash.com/photo-XXXX?w=600&q=80. Pick a photo that visually represents this card's domain and specific topic. If unsure, return an empty string."),
+  imageUrl: z.string().optional().describe("Leave empty or omit."),
   details: z.array(z.string()).max(4).describe("2-4 short bullet points with additional supporting facts, metrics, or context. Each bullet should be a concise single sentence."),
 });
 

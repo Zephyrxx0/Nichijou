@@ -66,9 +66,8 @@ export async function generateCardItems(context: DomainContext[], anomalies: Ran
 
         return output.items.slice(0, 5).map((item: any) => {
           const id = crypto.randomUUID();
-          const imageUrl = (typeof item.imageUrl === "string" && item.imageUrl.startsWith("http"))
-            ? item.imageUrl
-            : pickDomainImage(item.domain, id);
+          // Always use our curated domain images to prevent 404 dead links hallucinated by AI
+          const imageUrl = pickDomainImage(item.domain, id);
           return {
             ...item,
             id,

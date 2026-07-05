@@ -44,7 +44,13 @@ export function HelpView() {
               <div>
                 <h4 className="font-medium text-[var(--foreground)]">Pulse (Living Map)</h4>
                 <p className="mt-1 text-sm text-[var(--ink-muted)] leading-relaxed">
-                  Explore the city visually. The map shows live signals and anomalies across different wards. Tap on any ward's heatmap to see what's happening there right now.
+                  Explore the city visually. The map shows live signals across three toggleable layers: 
+                  <span className="block mt-2">
+                    <strong className="text-[var(--foreground)]">Safety (Red/Yellow Heatmap)</strong>: Live crime incidents.<br/>
+                    <strong className="text-[var(--foreground)]">Environment (Green/Yellow Heatmap)</strong>: Hyper-local AQI sensors.<br/>
+                    <strong className="text-[var(--foreground)]">311 Reports (Dots)</strong>: Exact locations of recent city service requests.
+                  </span>
+                  <span className="block mt-2">Tap on any ward to see its exact activity breakdown right now.</span>
                 </p>
               </div>
             </div>

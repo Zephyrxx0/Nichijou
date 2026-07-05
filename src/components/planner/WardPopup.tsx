@@ -43,7 +43,9 @@ export function WardPopup({ wardId, domainBreakdown, topAnomaly, onClose }: Ward
                     {domainLabels[domain] || domain}
                   </span>
                 </div>
-                <span className="text-[var(--ink-muted)] tabular-nums">{count} active signals</span>
+                <span className="text-[var(--ink-muted)] tabular-nums">
+                  {domain === 'environment' ? `Avg AQI: ${count}` : `${count} active signals`}
+                </span>
               </div>
               <div className="h-1.5 w-full bg-[var(--surface)] rounded-full overflow-hidden">
                 <div 
