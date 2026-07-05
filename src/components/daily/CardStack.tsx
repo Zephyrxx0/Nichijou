@@ -29,7 +29,7 @@ interface ExitingCard {
 
 export function CardStack({ items, resetKey }: CardStackProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [swipeDirection, setSwipeDirection] = useState(1);
+  const [exitingCards, setExitingCards] = useState<ExitingCard[]>([]);
 
   const handleDragEnd = useCallback(
     (
@@ -40,11 +40,22 @@ export function CardStack({ items, resetKey }: CardStackProps) {
       const vx = info.velocity.x;
       if (Math.abs(x) > SWIPE_THRESHOLD || Math.abs(vx) > 550) {
         const direction = x > 0 || vx > 0 ? 1 : -1;
-        setSwipeDirection(direction);
+        const exitingCard: ExitingCard = {
+          item: items[currentIndex],
+          direction,
+          id: crypto.randomUUID(),
+        };
+        setExitingCards((prev) => [...prev, exitingCard]);
         setCurrentIndex((prev) => prev + 1);
+        window.setTimeout(
+          () => {
+            setExitingCards((prev) => prev.filter((c) => c.id !== exitingCard.id));
+          },
+          380
+        );
       }
     },
-    []
+    [items, currentIndex]
   );
 
   if (items.length === 0) return null;
@@ -75,46 +86,55 @@ export function CardStack({ items, resetKey }: CardStackProps) {
       })}
 
       {/* Top swipeable card */}
-      <AnimatePresence custom={swipeDirection}>
-        {visibleCards[0] && (
+      {visibleCards[0] && (
+        <motion.div
+          key={`${resetKey ?? ""}-${visibleCards[0].id}`}
+          className="absolute z-30 w-[92%] max-w-[400px] cursor-grab select-none active:cursor-grabbing"
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.85}
+          onDragEnd={handleDragEnd}
+          initial={{
+            scale: 1 - STACK_SCALE_STEP,
+            opacity: 1 - STACK_OPACITY_STEP,
+            y: STACK_OFFSET,
+            rotate: BEHIND_ROTATIONS[1],
+          }}
+          animate={{
+            scale: 1,
+            opacity: 1,
+            y: 0,
+            rotate: 0,
+          }}
+          transition={{
+            type: "spring" as const,
+            stiffness: 360,
+            damping: 28,
+            mass: 0.8,
+          }}
+        >
+          <StackCard item={visibleCards[0]} />
+        </motion.div>
+      )}
+
+      {/* Exiting cards fly away */}
+      <AnimatePresence>
+        {exitingCards.map((exit) => (
           <motion.div
-            key={`${resetKey ?? ""}-${visibleCards[0].id}`}
-            className="absolute z-30 w-[92%] max-w-[400px] cursor-grab select-none active:cursor-grabbing"
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.85}
-            onDragEnd={handleDragEnd}
-            initial={{
-              scale: 1 - STACK_SCALE_STEP,
-              opacity: 1 - STACK_OPACITY_STEP,
-              y: STACK_OFFSET,
-              rotate: BEHIND_ROTATIONS[1],
-            }}
+            key={exit.id}
+            className="absolute z-40 w-[92%] max-w-[400px] pointer-events-none"
+            initial={{ x: 0, rotate: 0, opacity: 1, scale: 1 }}
             animate={{
-              scale: 1,
-              opacity: 1,
-              y: 0,
-              rotate: 0,
-              x: 0,
-            }}
-            exit={(dir) => ({
-              x: dir * 700,
+              x: exit.direction * 700,
+              rotate: exit.direction * 32,
               opacity: 0,
               scale: 0.9,
-              rotate: dir * 32,
-              transition: { duration: 0.36, ease: [0.32, 0.72, 0, 1] }
-            })}
-            transition={{
-              type: "spring" as const,
-              stiffness: 360,
-              damping: 28,
-              mass: 0.8,
             }}
-            style={{ touchAction: "pan-y" }}
+            transition={{ duration: 0.36, ease: [0.32, 0.72, 0, 1] }}
           >
-            <StackCard item={visibleCards[0]} />
+            <StackCard item={exit.item} />
           </motion.div>
-        )}
+        ))}
       </AnimatePresence>
 
       {/* All done */}
@@ -145,6 +165,7 @@ function StackCard({ item }: { item: CardItemData }) {
   const fallbackSrc = pickDomainImage(item.domain as Domain, item.id || item.title);
   const [imgSrc, setImgSrc] = useState(item.imageUrl || fallbackSrc);
   const [imageError, setImageError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
 
   const handleError = () => {
     if (imgSrc !== fallbackSrc) {
@@ -165,6 +186,7 @@ function StackCard({ item }: { item: CardItemData }) {
       <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-[var(--surface-raised)]">
         {!imageError ? (
           <Image
+            key={retryKey}
             src={imgSrc}
             alt={item.title}
             fill
@@ -194,6 +216,20 @@ function StackCard({ item }: { item: CardItemData }) {
               <div className="rounded-full bg-black/20 p-2 backdrop-blur-md">
                 <ImageOff className="h-4 w-4 text-white/90" strokeWidth={2.5} />
               </div>
+              
+              {imageError && (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setImageError(false);
+                    setRetryKey((k) => k + 1);
+                  }}
+                  className="mt-1 flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[0.65rem] font-bold tracking-wide text-white shadow-sm backdrop-blur-md transition-all hover:bg-white/30 active:scale-95"
+                >
+                  <RefreshCw className="h-3 w-3" strokeWidth={2.5} />
+                  RETRY
+                </button>
+              )}
             </div>
           </div>
         )}
